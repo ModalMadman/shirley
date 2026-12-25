@@ -1,6 +1,6 @@
 # Shirley's arcade
 
-Treize jeux dans une seule application pour iPad.
+Dix-sept jeux dans une seule application pour iPad.
 
 Lien : https://modalmadman.github.io/shirley/
 

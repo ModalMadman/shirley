@@ -30,7 +30,7 @@ header{width:100%;flex:none}
 .box .lv{display:block;width:100%;min-height:68px;margin-bottom:12px;font-size:23px}.box .lv small{display:block;font-weight:500;font-size:17px;color:var(--dim)}
 .box .mys{display:block;font-size:32px;letter-spacing:.08em;margin-top:4px}
 </style>
-<header><span class="stat" id="stats" data-rail="info"></span><div class="btns"><button id="newg" data-rail="rare"></button><button id="hint" class="main" data-rail="often" data-rail-main data-rail-glow></button></div></header>
+<header><span class="stat" id="stats" data-rail="info"></span><div class="btns"><button id="size" data-rail="rare"></button><button id="newg" data-rail="rare"></button><button id="hint" class="main" data-rail="often" data-rail-main data-rail-glow></button></div></header>
 <main id="felt"><div id="grid"></div><div id="list"><div id="theme"></div><ul id="words"></ul></div></main>
 <div class="dlg" id="lev"><div class="box"><h2 id="lh"></h2><button class="lv" data-l="0"></button><button class="lv" data-l="1"></button><button class="lv" data-l="2"></button><div class="row"><button id="lx"></button></div></div></div>
 <div class="dlg" id="end"><div class="box"><h2 id="eh"></h2><p id="ep"></p><div class="row"><button class="go" id="e1"></button><button id="e2"></button></div></div></div>
@@ -133,10 +133,10 @@ const MOTS = (() => {
 // ---------- the game ----------
 {
 const $ = id => document.getElementById(id), fr = KIT.lang === 'fr', EASY = KIT.easy, KEY = 'mots-caches-game', CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const T = fr ? { hint: 'Aide-moi', newg: 'Recommence', pick: 'Choisis la grandeur', lv: [['Facile', 'Grosses lettres, de gauche à droite pis de haut en bas'], ['Moyen', 'Avec les diagonales'], ['Difficile', 'Dans tous les sens']], cancel: 'Laisse faire', close: 'Ferme', again: 'Une autre', won: 'Bravo !', mys: 'Le mot mystère :', of: (a, b) => `${a} sur ${b}` }
-  : { hint: 'Help me', newg: 'New game', pick: 'Which size?', lv: [['Easy', 'Big letters, left to right and top to bottom'], ['Medium', 'With diagonals'], ['Hard', 'Every direction']], cancel: 'Cancel', close: 'Close', again: 'Another one', won: 'Well done!', mys: 'The mystery word:', of: (a, b) => `${a} of ${b}` };
+const T = fr ? { hint: 'Aide-moi', newg: 'Recommence', size: 'Change la grandeur', go: 'Grille commencée', pick: 'Choisis la grandeur', lv: [['Facile', 'Grosses lettres, de gauche à droite pis de haut en bas'], ['Moyen', 'Avec les diagonales'], ['Difficile', 'Dans tous les sens']], cancel: 'Laisse faire', close: 'Ferme', again: 'Une autre', won: 'Bravo !', mys: 'Le mot mystère :', of: (a, b) => `${a} sur ${b}` }
+  : { hint: 'Help me', newg: 'New game', size: 'Change size', go: 'Grid under way', pick: 'Which size?', lv: [['Easy', 'Big letters, left to right and top to bottom'], ['Medium', 'With diagonals'], ['Hard', 'Every direction']], cancel: 'Cancel', close: 'Close', again: 'Another one', won: 'Well done!', mys: 'The mystery word:', of: (a, b) => `${a} of ${b}` };
 const COL = ['#2fa89a', '#e2574c', '#4a8fe0', '#e0a100', '#9a6bd0', '#4fae4a', '#e0699c', '#e8812a'];
-$('hint').textContent = T.hint; $('newg').textContent = T.newg; $('lh').textContent = T.pick; $('lx').textContent = T.cancel; $('eh').textContent = T.won; $('e1').textContent = T.again; $('e2').textContent = T.close;
+$('hint').textContent = T.hint; $('newg').textContent = T.newg; $('size').textContent = T.size; $('lh').textContent = T.pick; $('lx').textContent = T.cancel; $('eh').textContent = T.won; $('e1').textContent = T.again; $('e2').textContent = T.close;
 const coll = new Intl.Collator(fr ? 'fr' : 'en');
 // S: {l, n, theme, lang, g letters, words [{w, a, b, c colour}], mys, tip [word index]}
 let S = null, sel = -1, making = false, order = [], items = [];
@@ -149,7 +149,7 @@ function match(a, b) {
   if (a === b) return -1; const c = cellsOf(a, b); if (!c) return -1; const s = c.map(i => S.g[i]).join(''), r = [...s].reverse().join('');
   return S.words.findIndex(w => w.c == null && (MOTS.plain(w.w) === s || MOTS.plain(w.w) === r));
 }
-function draw() {
+function draw() { $('newg').toggleAttribute('data-ask', under(S));
   const n = S.n, P = [];
   S.words.forEach(w => { if (w.c == null) return; const [x1, y1] = xy(w.a), [x2, y2] = xy(w.b); P.push(`<line class="cap" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${COL[w.c % COL.length]}"/>`); });
   if (sel >= 0) { const [x, y] = xy(sel); P.push(`<circle class="first" cx="${x}" cy="${y}" r=".47"/>`); }
@@ -205,9 +205,13 @@ $('hint').onclick = () => {
   if (!S.words[S.tip] || S.words[S.tip].c != null) { const left = S.words.map((w, i) => w.c == null ? i : -1).filter(i => i >= 0); S.tip = left[Math.random() * left.length | 0]; }
   sel = -1; save(); draw();
 };
-$('newg').onclick = () => { $('end').classList.remove('on'); $('lev').classList.add('on'); };
+// each level keeps its own game, so changing level never loses anything
+const under = g => !!g && g.words.some(w => w.c != null) && g.words.some(w => w.c == null), kept = l => { try { const g = JSON.parse(localStorage.getItem(KEY + '-' + l)); return under(g) && g.l === l && g.lang === KIT.lang ? g : null; } catch (e) { return null; } };
+function resize(l) { if (making || (S && S.l === l && !won())) return; try { if (S) localStorage.setItem(KEY + '-' + S.l, JSON.stringify(S)); } catch (e) {} const g = kept(l); if (!g) return start(l); S = g; sel = -1; build(); save(); }
+$('size').onclick = () => { $('end').classList.remove('on'); document.querySelectorAll('.lv').forEach((b, i) => { const g = S && S.l === i ? S : kept(i); b.innerHTML = `${T.lv[i][0]}<small>${under(g) ? `${T.go}, ${T.of(g.words.filter(w => w.c != null).length, g.words.length)}` : T.lv[i][1]}</small>`; b.classList.toggle('cur', !!S && S.l === i); }); $('lev').classList.add('on'); };
+$('newg').onclick = () => { if (!S || making) return; $('end').classList.remove('on'); start(S.l); };
 $('lx').onclick = () => $('lev').classList.remove('on');
-document.querySelectorAll('.lv').forEach((b, i) => { b.innerHTML = `${T.lv[i][0]}<small>${T.lv[i][1]}</small>`; b.onclick = () => { $('lev').classList.remove('on'); start(i); }; });
+document.querySelectorAll('.lv').forEach((b, i) => { b.onclick = () => { $('lev').classList.remove('on'); resize(i); }; });
 $('e1').onclick = () => { $('end').classList.remove('on'); start(S.l); };
 $('e2').onclick = () => $('end').classList.remove('on');
 
@@ -252,6 +256,7 @@ html.railed header{display:none}
 html.railed .box{max-width:440px;max-height:100%;overflow:auto}
 html.railed .box .row{gap:16px;flex-direction:column}
 html.railed .box button{min-height:68px;font-size:22px;touch-action:none}
+html.railed .box .lv.cur,html.railed .box .lv.cur small{color:#111}html.railed .box .lv.cur{background:#ffcc00;border-color:#ffcc00}
 html.railed .box .lv{margin-bottom:14px;font-size:24px}
 html.railed .box .row button{border-radius:34px}
 @media(max-height:420px){html.railed .box{padding:12px}html.railed .box h2{font-size:28px;margin:0 0 6px}html.railed .box p{margin:0 0 8px}html.railed .box button{min-height:52px;font-size:20px}html.railed .box .lv{margin-bottom:12px;font-size:20px}html.railed .box .lv small{display:none}html.railed .box .row{gap:12px}}

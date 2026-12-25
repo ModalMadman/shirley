@@ -30,9 +30,9 @@ header{width:100%;flex:none}
 #pad button:active{transform:translateY(2px)}
 #pad button.full{opacity:.25}
 #pad #era{background:transparent;border:2px solid var(--ink);color:var(--ink);box-shadow:none;font-weight:700}
-.box .lv{display:block;width:100%;min-height:68px;margin-bottom:12px;font-size:23px}
+.box .lv{display:block;width:100%;min-height:68px;margin-bottom:12px;font-size:23px}.box .lv small{display:block;font-weight:500;font-size:17px;color:var(--dim)}
 </style>
-<header><span class="stat" id="stats" data-rail="info"></span><div class="btns"><button id="newg" data-rail="rare"></button><button id="undo" data-rail="often"></button><button id="hint" class="main" data-rail="often" data-rail-main data-rail-glow></button></div></header>
+<header><span class="stat" id="stats" data-rail="info"></span><div class="btns"><button id="size" data-rail="rare"></button><button id="newg" data-rail="rare"></button><button id="undo" data-rail="often"></button><button id="hint" class="main" data-rail="often" data-rail-main data-rail-glow></button></div></header>
 <main id="felt"><div id="grid"></div><div id="pad"></div></main>
 <div class="dlg" id="lev"><div class="box"><h2 id="lh"></h2><button class="lv" data-l="0"></button><button class="lv" data-l="1"></button><button class="lv" data-l="2"></button><div class="row"><button id="lx"></button></div></div></div>
 <div class="dlg" id="end"><div class="box"><h2 id="eh"></h2><p id="ep"></p><div class="row"><button class="go" id="e1"></button><button id="e2"></button></div></div></div>
@@ -87,9 +87,9 @@ const SUD = (() => {
 // ---------- the game ----------
 {
 const $ = id => document.getElementById(id), fr = KIT.lang === 'fr', EASY = KIT.easy, KEY = 'sudoku-game';
-const T = fr ? { undo: 'Annule', hint: 'Aide-moi', newg: 'Recommence', erase: 'Efface', pick: 'Choisis ta grille', lv: ['Facile', 'Moyen', 'Difficile'], cancel: 'Laisse faire', close: 'Ferme', again: 'Une autre', won: 'Bravo !', wonP: 'La grille est finie.', look: 'Regarde celui-là.', left: n => `${n} case${n > 1 ? 's' : ''}` }
-  : { undo: 'Undo', hint: 'Help me', newg: 'New game', erase: 'Erase', pick: 'Which grid?', lv: ['Easy', 'Medium', 'Hard'], cancel: 'Cancel', close: 'Close', again: 'Another one', won: 'Well done!', wonP: 'The grid is finished.', look: 'Look at this one.', left: n => `${n} left` };
-$('undo').textContent = T.undo; $('hint').textContent = T.hint; $('newg').textContent = T.newg; $('lh').textContent = T.pick; $('lx').textContent = T.cancel; $('eh').textContent = T.won; $('ep').textContent = T.wonP; $('e1').textContent = T.again; $('e2').textContent = T.close;
+const T = fr ? { undo: 'Annule', hint: 'Aide-moi', newg: 'Recommence', size: 'Change le niveau', go: 'Grille commencée', erase: 'Efface', pick: 'Choisis ta grille', lv: ['Facile', 'Moyen', 'Difficile'], cancel: 'Laisse faire', close: 'Ferme', again: 'Une autre', won: 'Bravo !', wonP: 'La grille est finie.', look: 'Regarde celui-là.', left: n => `${n} case${n > 1 ? 's' : ''}` }
+  : { undo: 'Undo', hint: 'Help me', newg: 'New game', size: 'Change level', go: 'Grid under way', erase: 'Erase', pick: 'Which grid?', lv: ['Easy', 'Medium', 'Hard'], cancel: 'Cancel', close: 'Close', again: 'Another one', won: 'Well done!', wonP: 'The grid is finished.', look: 'Look at this one.', left: n => `${n} left` };
+$('undo').textContent = T.undo; $('hint').textContent = T.hint; $('newg').textContent = T.newg; $('size').textContent = T.size; $('lh').textContent = T.pick; $('lx').textContent = T.cancel; $('eh').textContent = T.won; $('ep').textContent = T.wonP; $('e1').textContent = T.again; $('e2').textContent = T.close;
 const cells = [...Array(81)].map(() => { const d = document.createElement('div'); d.className = 'k'; $('grid').append(d); return d; });
 const keys = [...Array(9)].map((_, i) => { const b = document.createElement('button'); b.textContent = i + 1; b.onclick = () => put(i + 1); $('pad').append(b); return b; });
 const era = document.createElement('button'); era.id = 'era'; era.textContent = T.erase; era.onclick = () => put(0); $('pad').append(era);
@@ -105,7 +105,7 @@ function draw() {
     e.classList.toggle('near', i !== sel && near.has(i)); e.classList.toggle('same', i !== sel && !!d && v === d);
   });
   keys.forEach((b, i) => b.classList.toggle('full', used[i + 1] >= 9));
-  const n = used[0]; $('stats').textContent = `${T.lv[S.l]} · ${T.left(n)}`; $('undo').disabled = !S.h.length; $('hint').disabled = !n && solved();
+  const n = used[0]; $('stats').textContent = `${T.lv[S.l]} · ${T.left(n)}`; $('undo').disabled = !S.h.length; $('newg').toggleAttribute('data-ask', under(S)); $('hint').disabled = !n && solved();
 }
 const unflash = () => cells.forEach(e => e.classList.remove('flash'));
 const flash = i => { unflash(); void cells[i].offsetWidth; cells[i].classList.add('flash'); };
@@ -136,9 +136,13 @@ $('hint').onclick = () => {
   }
   set(i, S.s[i]); flash(i);
 };
-$('newg').onclick = () => { $('end').classList.remove('on'); $('lev').classList.add('on'); };
+// each level keeps its own game, so changing level never loses anything
+const under = g => !!g && g.h.length > 0 && g.v.some((v, i) => v !== g.s[i]), kept = l => { try { const g = JSON.parse(localStorage.getItem(KEY + '-' + l)); return under(g) && g.l === l ? g : null; } catch (e) { return null; } };
+function resize(l) { if (making || (S && S.l === l && !solved())) return; try { if (S) localStorage.setItem(KEY + '-' + S.l, JSON.stringify(S)); } catch (e) {} const g = kept(l); if (!g) return start(l); S = g; unflash(); draw(); save(); }
+$('size').onclick = () => { $('end').classList.remove('on'); document.querySelectorAll('.lv').forEach((b, i) => { const g = S && S.l === i ? S : kept(i); b.innerHTML = `${T.lv[i]}${under(g) ? `<small>${T.go}, ${T.left(g.v.filter(v => !v).length)}</small>` : ''}`; b.classList.toggle('cur', !!S && S.l === i); }); $('lev').classList.add('on'); };
+$('newg').onclick = () => { if (!S || making) return; $('end').classList.remove('on'); start(S.l); };
 $('lx').onclick = () => $('lev').classList.remove('on');
-document.querySelectorAll('.lv').forEach((b, i) => { b.textContent = T.lv[i]; b.onclick = () => { $('lev').classList.remove('on'); start(i); }; });
+document.querySelectorAll('.lv').forEach((b, i) => { b.onclick = () => { $('lev').classList.remove('on'); resize(i); }; });
 $('e1').onclick = () => { $('end').classList.remove('on'); start(S.l); };
 $('e2').onclick = () => $('end').classList.remove('on');
 
@@ -182,6 +186,7 @@ html.railed header{display:none}
 html.railed .box{max-width:440px;max-height:100%;overflow:auto}
 html.railed .box .row{gap:16px;flex-direction:column}
 html.railed .box button{min-height:68px;font-size:23px;touch-action:none}
+html.railed .box .lv.cur,html.railed .box .lv.cur small{color:#111}html.railed .box .lv.cur{background:#ffcc00;border-color:#ffcc00}
 html.railed .box .lv{margin-bottom:14px;font-size:24px}
 html.railed .box .row button{border-radius:34px}
 @media(max-height:420px){html.railed .box{padding:12px}html.railed .box h2{font-size:28px;margin:0 0 6px}html.railed .box p{margin:0 0 8px}html.railed .box button{min-height:52px;font-size:20px}html.railed .box .lv{margin-bottom:12px;font-size:21px}html.railed .box .row{gap:12px}}

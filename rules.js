@@ -230,13 +230,45 @@ const P = {
     'Pèse sur « Efface » pour vider la case. Les chiffres du départ bougent pas.',
     'Si un chiffre est là deux fois, les deux deviennent rouges.',
     '« Aide-moi » remplit une case, ou te montre un chiffre qui va pas là.',
-    '« Annule » défait ton dernier coup. « Recommence » te laisse choisir Facile, Moyen ou Difficile.']],
+    '« Annule » défait ton dernier coup. « Change le niveau » te donne trois choix, pis chaque niveau garde sa grille.']],
   'mots-caches': ['Shirley, trouve les mots cachés dans la grille.', [
     'Pèse sur la première lettre d’un mot, pis sur sa dernière lettre. Le mot se fait encercler.',
     'La liste des mots est à côté de la grille. Ceux que t’as trouvés sont barrés.',
     'Dans Facile, les mots vont vers la droite ou vers le bas. Dans Moyen pis Difficile, y vont en travers aussi.',
     '« Aide-moi » fait clignoter la première lettre d’un mot.',
-    '« Recommence » te laisse choisir la grandeur.']],
+    '« Change la grandeur » te donne trois choix, pis chaque grandeur garde sa grille.']],
+  yum: ['Shirley, brasse les dés pis fais plus de points que Ginette.', [
+    'Pèse sur « Brasse ». Pèse sur les dés que tu veux garder, pis brasse les autres. T’as trois coups par tour.',
+    'Après ça, écris tes points sur une ligne. Chaque ligne sert une fois. Les points que ça donne sont en bleu pâle.',
+    'Pèse sur la ligne, pis encore dessus pour l’écrire. Comme ça, un coup de bâton de travers compte pas.',
+    'De As à Six, tu comptes juste les dés de ce chiffre-là. À 63 points, t’as 35 de plus.',
+    'Brelan, trois pareils ; carré, quatre pareils : tu comptes tous les dés. Main pleine, trois pareils pis deux pareils : 25.',
+    'Petite suite, quatre de suite : 30. Grande suite, cinq de suite : 40. Yum, cinq pareils : 50. Chance, tous les dés.',
+    'Un autre Yum quand ta ligne Yum est déjà pleine : 100 de plus.',
+    '« Aide-moi » te montre quoi garder ou où écrire. « Annule » reprend ta dernière ligne.']],
+  cribbage: ['Shirley, rends-toi à 121 points avant Réjean.', [
+    'Tu reçois 6 cartes. Mets-en 2 dans le crib. Le crib va à toi une fois sur deux.',
+    'Chacun joue une carte à son tour, pis on compte jusqu’à 31. Le roi, la dame pis le valet valent 10.',
+    'En jouant, tu fais des points : 15 donne 2, 31 donne 2, une paire donne 2, une suite donne une par carte. La dernière carte donne 1.',
+    'Si tu peux pas jouer sans passer 31, pèse sur « Go ».',
+    'Après, on compte les mains avec la carte virée. Chaque quinze vaut 2, chaque paire vaut 2, une suite vaut une par carte, quatre cartes de la même sorte valent 4.',
+    'Le valet de la même sorte que la carte virée donne 1. Si la carte virée est un valet, celui qui a le crib prend 2.',
+    'Le jeu compte pour toi. Pèse sur « Continue » pour voir la suite.',
+    '« Aide-moi » lève les cartes à jouer.']],
+  'cinq-lettres': ['Shirley, devine le mot de cinq lettres en six essais.', [
+    'Pèse sur cinq lettres pour écrire un vrai mot, pis pèse sur « Essaye-le ».',
+    'Vert : la bonne lettre à la bonne place. Jaune : la lettre est dans le mot, mais ailleurs. Gris : a est pas dans le mot.',
+    'Les lettres à côté de la grille prennent les mêmes couleurs.',
+    'Les accents comptent pas : É, c’est E.',
+    '« Aide-moi » te donne une lettre. « Efface » enlève la dernière.',
+    'Dans Facile, la première lettre est donnée, pis les vertes restent là. « Change le niveau » te donne le choix.']],
+  'mots-croises': ['Shirley, trouve les mots avec les indices.', [
+    'L’indice est à côté de la grille. Pèse sur les lettres pour écrire le mot.',
+    'Pèse sur une case pour changer de mot. Si deux mots se croisent là, pèse encore dessus pour l’autre.',
+    'Quand le mot est bon, y devient vert pis le jeu passe au prochain.',
+    '« Autre mot » t’amène à un mot pas fini. « Efface » enlève une lettre. « Aide-moi » t’en donne une.',
+    'Les accents comptent pas : É, c’est E.',
+    'Dans Facile, t’as juste les lettres du mot, en gros. « Change le niveau » te donne trois choix.']],
   'mot-a-mot': ['Shirley, fais des mots avec tes lettres, pis fais plus de points que Lise.', [
     'Pèse sur une de tes lettres, pis sur une case du jeu. Pèse sur une lettre que tu viens de mettre pour la reprendre.',
     'Le premier mot passe par l’étoile du milieu. Les autres doivent toucher un mot déjà là.',
@@ -245,12 +277,17 @@ const P = {
     'Chaque lettre a ses points. « Lettre » pis « mot » sur une case disent ce qui est doublé ou triplé. Toutes tes 7 lettres d’un coup : 40 points de plus.',
     'La lettre avec une étoile remplace n’importe quelle lettre, mais a vaut zéro.',
     'Si le jeu connaît pas ton mot, tu peux y dire que c’est un vrai mot. Y te croit.',
-    '« Aide-moi » place un mot pour toi. « Annule » reprend ta dernière lettre. « Change tes lettres » t’en donne des nouvelles, mais tu passes ton tour.']]
+    '« Aide-moi » place un mot pour toi. « Annule » reprend ta dernière lettre. « Change tes lettres » t’en donne des nouvelles, mais tu passes ton tour.',
+    '« Change le niveau » décide si Lise joue fort ou pas.']]
 };
 const PJ = ['Pèse sur une image, pis sur le nombre de morceaux. « Prends ton casse-tête en photo » ouvre ton appareil photo ; « Efface », en dessous d’une de tes photos, l’enlève du jeu.', 'Les morceaux sont en bas ou à côté de l’image. Les flèches jaunes t’en montrent d’autres.', 'Pèse sur un morceau : y devient jaune autour. Pèse après ça sur sa place dans l’image pâle.', 'Si c’est la bonne place, y reste là. Sinon, y branle pis y revient : pèse sur une autre place, y est encore choisi.', '« Aide-moi » te montre un morceau pis sa place. « Bords » montre juste les morceaux du tour.', 'Ton casse-tête est gardé. Tu peux le continuer une autre journée.'];
 Object.assign(RULES, {
-  sudoku: ['Fill the grid with the digits 1 to 9.', ['Each row, each column and each box of 9 squares holds every digit once.', 'Press a square, then a digit beside the grid.', 'Press Erase to empty the square. The digits given at the start do not move.', 'If a digit is there twice, both turn red.', 'Help me fills one square, or shows a digit that is wrong.', 'Undo takes back your last move. New game lets you choose Easy, Medium or Hard.']],
-  'mots-caches': ['Find the words hidden in the grid.', ['Press the first letter of a word, then its last letter.', 'The list of words is beside the grid. The ones you have found are struck out.', 'In Easy, words run to the right or down. In Medium and Hard they run slantwise too.', 'Help me makes the first letter of a word blink.', 'New game lets you choose the size.']],
+  sudoku: ['Fill the grid with the digits 1 to 9.', ['Each row, each column and each box of 9 squares holds every digit once.', 'Press a square, then a digit beside the grid.', 'Press Erase to empty the square. The digits given at the start do not move.', 'If a digit is there twice, both turn red.', 'Help me fills one square, or shows a digit that is wrong.', 'Undo takes back your last move. Change level gives three choices, and each level keeps its own grid.']],
+  'mots-caches': ['Find the words hidden in the grid.', ['Press the first letter of a word, then its last letter.', 'The list of words is beside the grid. The ones you have found are struck out.', 'In Easy, words run to the right or down. In Medium and Hard they run slantwise too.', 'Help me makes the first letter of a word blink.', 'Change size gives three choices, and each size keeps its own grid.']],
+  yum: ['Roll the dice and score more than Ginette.', ['Press Roll. Press the dice you want to keep, then roll the others. You have three rolls a turn.', 'Then write your points on a line. Each line is used once. The points it would give are shown pale.', 'Press the line, then press it again to write it.', 'From Ones to Sixes, count only the dice of that number. At 63 points you get 35 more.', 'Three or four of a kind count all the dice. Full house 25, small straight 30, large straight 40, Yum 50, chance counts all the dice.', 'Help me shows what to keep or where to write.']],
+  cribbage: ['Reach 121 points before Réjean.', ['You get 6 cards. Put 2 in the crib, which is yours every other hand.', 'Each plays a card in turn, counting up to 31. King, queen and jack count 10.', 'In the play, 15 gives 2, 31 gives 2, a pair gives 2, a run gives one a card, the last card gives 1.', 'If you cannot play without passing 31, press Go.', 'Then the hands are counted with the starter card: each fifteen 2, each pair 2, a run one a card, four cards of one suit 4.', 'The game counts for you.', 'Help me raises the cards to play.']],
+  'cinq-lettres': ['Guess the French word of five letters in six tries.', ['Press five letters to write a real word, then press Try it.', 'Green: right letter, right place. Yellow: the letter is in the word, elsewhere. Grey: not in the word.', 'Accents do not count.', 'Help me gives a letter.', 'In Easy the first letter is given and green ones stay.']],
+  'mots-croises': ['Find the French words from their clues.', ['The clue is beside the grid. Press the letters to write the word.', 'Press a square to change word. Where two words cross, press it again for the other one.', 'A right word turns green and the game moves on.', 'Next word takes you to an unfinished word. Help me gives a letter.', 'Accents do not count.', 'Easy offers only the letters of the word.']],
   'mot-a-mot': ['Make words with your letters and score more than Lise. The words are French.', ['Press one of your letters, then a square. Press a letter you have just placed to take it back.', 'The first word crosses the star in the middle. The others must touch a word already there.', 'Your letters all go in one row or one column, and every word they make must be good.', 'The game tells you the points. When you are happy, press Play.', 'Using all 7 letters at once gives 40 points more.', 'The letter with a star stands for any letter, but is worth nothing.', 'If the game does not know your word, you can tell it that it is a real one.', 'Help me places a word for you. Undo takes back your last letter. Change letters gives you new ones, but you miss your turn.']]
 });
 if (fr) { for (const k in P) { RULES[k][0] = P[k][0]; RULES[k][1] = P[k][1]; } EASY.jigsaw = PJ; delete EASY.nonograms; delete EASY.minesweeper; delete EASY.blockfall; }
