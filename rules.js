@@ -41,7 +41,7 @@ const RULES = {
     'Au début de votre tour, vous pigez pour avoir 5 cartes. Si vous videz votre main, vous rejouez, même en discartant.',
     'Un joker remplace n’importe quelle carte. Touchez-le, puis touchez une pile du milieu. Ceux de votre crapette sont mis de côté pour plus tard.']]
     : ['Empty your crapette and your hand before Paddy does.', [
-    'Your crapette is the big pile on the left. Only its top card shows.',
+    'Your crapette is the big pile beside your hand. Only its top card shows.',
     'In the middle, piles go up from ace to king, whatever the suit. Under each pile you see the card it needs. An ace starts a new pile.',
     'Tap a card to play it in the middle: your crapette first, then your hand or the top of your four piles.',
     'If a card in your hand could also go on one of your piles, it lifts and the game waits. Tap it again to play it in the middle, or tap the pile you want.',
@@ -50,7 +50,7 @@ const RULES = {
     'Your four piles take the same card or the one just below. Example: an 8 or a 7 on an 8. An empty pile takes anything.',
     'You may also play nothing: tap Pass. If you cannot play at all, Paddy carries on until you can.',
     'At the start of your turn you draw up to 5 cards. If you empty your hand, you play again, even by discarding.',
-    'A joker stands for any card. Tap it, then tap a middle pile. Jokers from your crapette are put aside for later.']],
+    'A joker stands for any card. Tap it, then tap a middle pile. Jokers from your crapette are put aside for later. You may discard one too.', 'The lowest crapette starts. If nobody can play at all, it is a draw.']],
   'dame-de-pique': fr ? ['Finissez avec le moins de points possible.', [
     'Chaque cœur vaut 1 point. La dame de pique vaut 13 points.',
     'Au début de la manche, touchez 3 cartes à donner à Lise, puis « Passer à Lise ». Donnez vos cartes dangereuses.',
@@ -178,7 +178,9 @@ const P = {
     'Sur tes quatre piles, tu mets la même carte ou celle juste en dessous. Un 8 ou un 7 sur un 8, mettons. Une pile vide prend n’importe quoi.',
     'Tu peux aussi rien jouer : pèse sur « Passe ». Si tu peux pas jouer pantoute, Paddy continue jusqu’à ce que tu puisses.',
     'Au début de ton tour, tu piges pour avoir 5 cartes. Si tu vides ta main, tu rejoues, même en discartant.',
-    'Un joker remplace n’importe quelle carte. Pèse dessus, pis pèse sur une pile du milieu. Ceux de ta crapette sont mis de côté pour plus tard.']],
+    'Un joker remplace n’importe quelle carte. Pèse dessus, pis pèse sur une pile du milieu. Ceux de ta crapette sont mis de côté pour plus tard. Tu peux aussi en discarter un.',
+    'La plus basse crapette commence. Si personne peut plus jouer pantoute, c’est nul.',
+    'Le piton en bas place ta main de l’as au roi. « Fais-le taire » ferme la trappe à Paddy.']],
   'dame-de-pique': ['Shirley, finis avec le moins de points possible.', [
     'Chaque cœur vaut 1 point. La dame de pique en vaut 13.',
     'Au début de la manche, pèse sur 3 cartes à donner, pis sur le piton pour les passer. Débarrasse-toi de tes cartes dangereuses.',
@@ -255,6 +257,15 @@ const P = {
     'Le valet de la même sorte que la carte virée donne 1. Si la carte virée est un valet, celui qui a le crib prend 2.',
     'Le jeu compte pour toi. Pèse sur « Continue » pour voir la suite.',
     '« Aide-moi » lève les cartes à jouer.']],
+  bridge: ['Shirley, toi pis Lise contre Réjean pis Ginette. Annoncez combien de levées vous allez faire, pis faites-les.', [
+    'Une partie, c’est 4 donnes. Chacun a 13 cartes. L’as compte 4 points, le roi 3, la dame 2, le valet 1.',
+    'D’abord les enchères. Pèse sur un chiffre pis une sorte, pis sur « Dis ». 1♠, ça promet 7 levées avec pique comme atout : 6 de plus que le chiffre. SA, c’est sans atout.',
+    'Faut toujours dire plus haut que le dernier : trèfle, carreau, cœur, pique, SA. Si t’as rien à dire, « Passe ». Trois passes de suite, c’est fini.',
+    'Pèse sur ce que les autres ont dit : le jeu t’explique ce que ça veut dire.',
+    'Après, on joue. Faut fournir la sorte demandée. La plus haute ramasse la levée, sauf si quelqu’un coupe avec de l’atout.',
+    'Une main est étalée sur la table : c’est le mort. Si c’est toi ou Lise qui a gagné les enchères, tu joues les deux mains.',
+    '3SA, 4♥, 4♠, 5♣ pis 5♦ rapportent un gros bonus. À deux, ça prend à peu près 25 points.',
+    '« Aide-moi » te dit quoi annoncer pis pourquoi, ou quelle carte jouer. « Annule » reprend ton dernier coup.']],
   'cinq-lettres': ['Shirley, devine le mot de cinq lettres en six essais.', [
     'Pèse sur cinq lettres pour écrire un vrai mot, pis pèse sur « Essaye-le ».',
     'Vert : la bonne lettre à la bonne place. Jaune : la lettre est dans le mot, mais ailleurs. Gris : a est pas dans le mot.',
@@ -271,6 +282,7 @@ const P = {
     'Dans Facile, t’as juste les lettres du mot, en gros. « Change le niveau » te donne trois choix.']],
   'mot-a-mot': ['Shirley, fais des mots avec tes lettres, pis fais plus de points que Lise.', [
     'Pèse sur une de tes lettres, pis sur une case du jeu. Pèse sur une lettre que tu viens de mettre pour la reprendre.',
+    'Pour changer tes lettres d’ordre, pèse sur une lettre, pis sur la place où tu la veux. « Mêle » les mélange, ça donne des idées.',
     'Le premier mot passe par l’étoile du milieu. Les autres doivent toucher un mot déjà là.',
     'Tes lettres vont toutes dans la même rangée ou la même colonne. Tous les mots que ça fait doivent être bons.',
     'Le jeu te dit combien de points ça donne. Quand t’es contente, pèse sur « Joue ».',
@@ -286,9 +298,10 @@ Object.assign(RULES, {
   'mots-caches': ['Find the words hidden in the grid.', ['Press the first letter of a word, then its last letter.', 'The list of words is beside the grid. The ones you have found are struck out.', 'In Easy, words run to the right or down. In Medium and Hard they run slantwise too.', 'Help me makes the first letter of a word blink.', 'Change size gives three choices, and each size keeps its own grid.']],
   yum: ['Roll the dice and score more than Ginette.', ['Press Roll. Press the dice you want to keep, then roll the others. You have three rolls a turn.', 'Then write your points on a line. Each line is used once. The points it would give are shown pale.', 'Press the line, then press it again to write it.', 'From Ones to Sixes, count only the dice of that number. At 63 points you get 35 more.', 'Three or four of a kind count all the dice. Full house 25, small straight 30, large straight 40, Yum 50, chance counts all the dice.', 'Help me shows what to keep or where to write.']],
   cribbage: ['Reach 121 points before Réjean.', ['You get 6 cards. Put 2 in the crib, which is yours every other hand.', 'Each plays a card in turn, counting up to 31. King, queen and jack count 10.', 'In the play, 15 gives 2, 31 gives 2, a pair gives 2, a run gives one a card, the last card gives 1.', 'If you cannot play without passing 31, press Go.', 'Then the hands are counted with the starter card: each fifteen 2, each pair 2, a run one a card, four cards of one suit 4.', 'The game counts for you.', 'Help me raises the cards to play.']],
+  bridge: ['You and Lise against Réjean and Ginette. Bid how many tricks you will take, then take them.', ['A game is 4 deals. Ace counts 4 points, king 3, queen 2, jack 1.', 'First the bidding. Press a number and a suit, then Bid. 1♠ promises 7 tricks with spades as trumps: 6 more than the number. NT is no trump.', 'Each bid must be higher than the last: clubs, diamonds, hearts, spades, NT. Three passes in a row end the bidding.', 'Press any bid to see what it means. The bids follow Standard American, five card majors, 15 to 17 no trump.', 'Then play: follow suit if you can. The highest card wins, unless somebody trumps.', 'If you or Lise won the bidding, you play both hands.', '3NT, 4♥, 4♠, 5♣ and 5♦ earn a big bonus. Together you need about 25 points.', 'Help me suggests a bid and says why, or a card. Undo takes back your last move.']],
   'cinq-lettres': ['Guess the French word of five letters in six tries.', ['Press five letters to write a real word, then press Try it.', 'Green: right letter, right place. Yellow: the letter is in the word, elsewhere. Grey: not in the word.', 'Accents do not count.', 'Help me gives a letter.', 'In Easy the first letter is given and green ones stay.']],
   'mots-croises': ['Find the French words from their clues.', ['The clue is beside the grid. Press the letters to write the word.', 'Press a square to change word. Where two words cross, press it again for the other one.', 'A right word turns green and the game moves on.', 'Next word takes you to an unfinished word. Help me gives a letter.', 'Accents do not count.', 'Easy offers only the letters of the word.']],
-  'mot-a-mot': ['Make words with your letters and score more than Lise. The words are French.', ['Press one of your letters, then a square. Press a letter you have just placed to take it back.', 'The first word crosses the star in the middle. The others must touch a word already there.', 'Your letters all go in one row or one column, and every word they make must be good.', 'The game tells you the points. When you are happy, press Play.', 'Using all 7 letters at once gives 40 points more.', 'The letter with a star stands for any letter, but is worth nothing.', 'If the game does not know your word, you can tell it that it is a real one.', 'Help me places a word for you. Undo takes back your last letter. Change letters gives you new ones, but you miss your turn.']]
+  'mot-a-mot': ['Make words with your letters and score more than Lise. The words are French.', ['Press one of your letters, then a square. Press a letter you have just placed to take it back.', 'To reorder your letters, press a letter, then the place where you want it. Mix shuffles them.', 'The first word crosses the star in the middle. The others must touch a word already there.', 'Your letters all go in one row or one column, and every word they make must be good.', 'The game tells you the points. When you are happy, press Play.', 'Using all 7 letters at once gives 40 points more.', 'The letter with a star stands for any letter, but is worth nothing.', 'If the game does not know your word, you can tell it that it is a real one.', 'Help me places a word for you. Undo takes back your last letter. Change letters gives you new ones, but you miss your turn.']]
 });
 if (fr) { for (const k in P) { RULES[k][0] = P[k][0]; RULES[k][1] = P[k][1]; } EASY.jigsaw = PJ; delete EASY.nonograms; delete EASY.minesweeper; delete EASY.blockfall; }
 return { RULES, EASY };

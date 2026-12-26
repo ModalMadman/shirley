@@ -1,10 +1,10 @@
 # Shirley's arcade
 
-Dix-sept jeux dans une seule application pour iPad.
+Dix-huit jeux dans une seule application pour iPad.
 
 Lien : https://modalmadman.github.io/shirley/
 
-Les mots de Mot à mot viennent de an-array-of-french-words (licence MIT, tirée de la liste de Letterpress).
+Les mots de Mot à mot et de Cinq lettres viennent de an-array-of-french-words (licence MIT, tirée de la liste de Letterpress).
 
 (The MIT License)
 

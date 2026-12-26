@@ -30,6 +30,8 @@ html[data-hand=right] #g{flex-direction:row-reverse}
 #r{flex:none;display:flex;justify-content:center;gap:8px;touch-action:none;padding:4px 0}
 #r .t,#r .no{--s:var(--rk);cursor:pointer}#r .no{width:calc(var(--rk) - 3px);height:calc(var(--rk) - 3px);border:2px dashed var(--k-line);border-radius:12%}
 #r .t.sel{background:#ffcc00;transform:translateY(-6px);box-shadow:0 8px 0 #8b8468}
+#rr{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px}html[data-hand=right] #rr{flex-direction:row-reverse}
+#mel{flex:none;width:96px;min-height:64px;padding:0;border:2px solid var(--k-ink);border-radius:14px;background:transparent;color:inherit;font-weight:700;font-size:26px;line-height:1;touch-action:none}#mel:disabled{opacity:.32}
 #ghost{position:fixed;z-index:8;pointer-events:none;transform:translate(-50%,-90%)}
 #side{display:flex;flex-direction:column;gap:12px;min-width:150px;max-width:230px;flex:1}
 .sc{background:var(--k-well);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:baseline;font-size:22px;font-weight:600;border:3px solid transparent}
@@ -43,23 +45,24 @@ html[data-hand=right] #g{flex-direction:row-reverse}
 @media(max-aspect-ratio:1/1){
 #g,html[data-hand=right] #g{flex-direction:column-reverse;justify-content:flex-end;align-items:center;gap:5px;padding:4px 2px}
 #side{flex:none;flex-direction:row;width:100%;max-width:640px;gap:8px;min-width:0;align-items:center}.sc{flex:1;padding:3px 10px;font-size:17px;border-width:2px;min-width:0}.sc b{font-size:27px}#log{display:none}#bag{font-size:14px;white-space:nowrap;padding-right:6px}
+#mel{display:none}#rr{justify-content:center}
 #m{font-size:17px;height:26px}#r{gap:4px;padding:2px 0}#az{grid-template-columns:repeat(6,1fr);gap:6px}#az button{min-height:50px}
 }
 </style>
 <header><div class="btns"><button id="size" data-rail="rare"></button><button id="newg" data-rail="rare"></button><button id="swap" data-rail="rare"></button><button id="hint" data-rail="often" data-rail-glow></button><button id="undo" data-rail="often"></button><button id="go" class="main" data-rail="often" data-rail-main></button></div></header>
-<main id="g"><div id="play"><div id="b"></div><p id="m" aria-live="polite"></p><div id="r"></div></div><div id="side"><div class="sc" id="s0"><span></span><b></b></div><div class="sc" id="s1"><span>Lise</span><b></b></div><p id="bag"></p><p id="log"></p></div></main>
+<main id="g"><div id="play"><div id="b"></div><p id="m" aria-live="polite"></p><div id="rr"><div id="r"></div><button id="mel"></button></div></div><div id="side"><div class="sc" id="s0"><span></span><b></b></div><div class="sc" id="s1"><span>Lise</span><b></b></div><p id="bag"></p><p id="log"></p></div></main>
 <div class="dlg" id="d"><div class="box"><h2 id="dh"></h2><p id="dp"></p><div id="dc"></div><div class="row" id="dr"></div></div></div>
 <script>
 {
 const $ = id => document.getElementById(id), fr = KIT.lang === 'fr', pat = (t, k) => { if (fr) KIT.pat(t, k); };
 const n = (k, a, b) => `${k} ${k > 1 ? b : a}`;
-const T = fr ? { newg: 'Recommence', size: 'Change le niveau', swap: 'Change tes lettres', pass: 'Passe', hint: 'Aide-moi', undo: 'Annule', go: 'Joue', you: 'Toi', bag: k => k ? `Reste ${n(k, 'lettre', 'lettres')}` : 'Pus de lettres', lh: 'Choisis comment Lise joue', lv: [['Facile', 'Des mots de tous les jours, sans se forcer'], ['Moyen', 'Des mots de tous les jours, ses meilleurs'], ['Difficile', 'Tous les mots du dictionnaire']], no: 'Laisse faire',
+const T = fr ? { newg: 'Recommence', size: 'Change le niveau', swap: 'Change tes lettres', pass: 'Passe', hint: 'Aide-moi', undo: 'Annule', go: 'Joue', mel: 'Mêle', held: 'Mets-la sur une case, ou à une autre place.', you: 'Toi', bag: k => k ? `Reste ${n(k, 'lettre', 'lettres')}` : 'Pus de lettres', lh: 'Choisis comment Lise joue', lv: [['Facile', 'Des mots de tous les jours, sans se forcer'], ['Moyen', 'Des mots de tous les jours, ses meilleurs'], ['Difficile', 'Tous les mots du dictionnaire']], no: 'Laisse faire',
     start: 'Commence sur l’étoile du milieu.', turn: 'À toi. Fais un mot.', line: 'Mets tes lettres sur une seule ligne.', gap: 'Y a un trou dans ton mot.', star: 'Ton premier mot passe par l’étoile.', touch: 'Ton mot doit toucher un mot déjà là.', two: 'Ça prend au moins deux lettres.', pts: (w, k) => `${w} : ${n(k, 'point', 'points')}. Pèse sur Joue.`, unk: w => `${w} ? J’connais pas ce mot-là.`, uh: 'C’est-tu un vrai mot ?', up: w => `Le jeu connaît pas « ${w} ».`, uy: 'Oui, accepte-le', un: 'Non, je le reprends',
     think: 'Lise pense…', lise: (w, k) => `Lise a fait ${w}, ${n(k, 'point', 'points')}. À toi.`, lpass: 'Lise passe. À toi.', lswap: 'Lise change ses lettres. À toi.', idea: w => `Que dis-tu de ${w} ? Pèse sur Joue.`, none: 'J’trouve rien. Change tes lettres.', noneP: 'J’trouve rien. Passe ton tour.', jh: 'Choisis une lettre', sh: 'Tu changes tes 7 lettres ?', sp: 'Ça compte pour ton tour.', sy: 'Oui, change-les', ph: 'Tu passes ton tour ?', py: 'Oui, passe', keep: 'Non, je continue', win: 'Bravo ! T’as gagné.', lose: 'Lise a gagné.', tie: 'Égalité !', end: (a, b) => `Toi ${a}, Lise ${b}.`, again: 'Une autre', close: 'Ferme', my: w => `Ton mot : ${w}` }
-  : { newg: 'New game', size: 'Change level', swap: 'Change letters', pass: 'Pass', hint: 'Help me', undo: 'Undo', go: 'Play', you: 'You', bag: k => k ? `${n(k, 'letter', 'letters')} left` : 'No letters left', lh: 'How should Lise play?', lv: [['Easy', 'Everyday words, not trying hard'], ['Medium', 'Everyday words, her best ones'], ['Hard', 'Every word in the dictionary']], no: 'Cancel',
+  : { newg: 'New game', size: 'Change level', swap: 'Change letters', pass: 'Pass', hint: 'Help me', undo: 'Undo', go: 'Play', mel: 'Mix', held: 'Put it on a square, or in another place.', you: 'You', bag: k => k ? `${n(k, 'letter', 'letters')} left` : 'No letters left', lh: 'How should Lise play?', lv: [['Easy', 'Everyday words, not trying hard'], ['Medium', 'Everyday words, her best ones'], ['Hard', 'Every word in the dictionary']], no: 'Cancel',
     start: 'Start on the star in the middle.', turn: 'Your turn. Make a word.', line: 'Put your letters in one line.', gap: 'There is a gap in your word.', star: 'The first word crosses the star.', touch: 'Your word must touch a word already there.', two: 'You need at least two letters.', pts: (w, k) => `${w}: ${n(k, 'point', 'points')}. Press Play.`, unk: w => `${w}? I do not know that word.`, uh: 'Is it a real word?', up: w => `The game does not know “${w}”.`, uy: 'Yes, accept it', un: 'No, take it back',
     think: 'Lise is thinking…', lise: (w, k) => `Lise played ${w}, ${n(k, 'point', 'points')}. Your turn.`, lpass: 'Lise passes. Your turn.', lswap: 'Lise changes her letters. Your turn.', idea: w => `How about ${w}? Press Play.`, none: 'I find nothing. Change your letters.', noneP: 'I find nothing. Pass.', jh: 'Choose a letter', sh: 'Change your 7 letters?', sp: 'It counts as your turn.', sy: 'Yes, change them', ph: 'Pass your turn?', py: 'Yes, pass', keep: 'No, keep playing', win: 'Well done! You won.', lose: 'Lise won.', tie: 'A draw!', end: (a, b) => `You ${a}, Lise ${b}.`, again: 'Another', close: 'Close', my: w => `Your word: ${w}` };
-$('newg').textContent = T.newg; $('size').textContent = T.size; $('hint').textContent = T.hint; $('undo').textContent = T.undo; $('go').textContent = T.go;
+$('newg').textContent = T.newg; $('size').textContent = T.size; $('hint').textContent = T.hint; $('undo').textContent = T.undo; $('go').textContent = T.go; $('mel').textContent = T.mel;
 
 // ---------- the board and the letters: our own ----------
 const N = 11, MID = 60, PTS = { A: 1, B: 4, C: 3, D: 2, E: 1, F: 4, G: 3, H: 5, I: 1, J: 8, K: 10, L: 1, M: 2, N: 1, O: 1, P: 3, Q: 8, R: 1, S: 1, T: 1, U: 1, V: 5, W: 10, X: 9, Y: 9, Z: 9, '*': 0 };
@@ -172,6 +175,10 @@ function put(k, i) {
   if (c !== '*') return fin(c);
   box(T.jh, '', [[T.no, () => {}]]); const z = document.createElement('div'); z.id = 'az'; [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].forEach(l => { const b = document.createElement('button'); b.textContent = l; b.onclick = () => { $('d').classList.remove('on'); fin(l); }; z.append(b); }); $('dc').append(z);
 }
+// her letters stay in the order she likes: a letter goes to the place she points at and the others make room
+function order(to) { S.me = to.map(k => S.me[k]); P.forEach(p => { p.k = to.indexOf(p.k); }); sel = -1; tell(); save(); draw(); }
+function move(a, b) { const to = S.me.map((_, k) => k); to.splice(a, 1); to.splice(b, 0, a); order(to); }
+function shuffle() { if (busy || S.turn || S.done) return; const was = S.me.join(''); let to, n = 0; do to = mix(S.me.map((_, k) => k)); while (to.map(k => S.me[k]).join('') === was && ++n < 20); order(to); }
 function tell() { if (!P.length) return say(S.b.some(Boolean) ? T.turn : T.start); const r = read(P); if (r.e != null) return say(r.e); const odd = r.words.find(w => !knows(w)); say(odd ? T.unk(odd) : T.pts(r.words[0], r.pts)); }
 const say = t => { $('m').textContent = t; };
 function box(h, p, bs) { $('dh').textContent = h; $('dp').textContent = p; $('dp').hidden = !p; $('dc').innerHTML = ''; $('dr').innerHTML = ''; bs.forEach(([t, f, g]) => { const b = document.createElement('button'); b.textContent = t; if (g) b.className = 'go'; b.onclick = () => { $('d').classList.remove('on'); f(); }; $('dr').append(b); }); $('d').classList.add('on'); }
@@ -185,12 +192,12 @@ function draw() {
   $('r').innerHTML = S.me.map((c, k) => P.some(p => p.k === k) ? `<div class="no" data-k="${k}"></div>` : tile(c, c === '*', k === sel ? 'sel' : '').replace('<div', `<div data-k="${k}"`)).join('');
   $('s0').firstElementChild.textContent = KIT.name() || T.you; $('s0').lastElementChild.textContent = S.sc[0]; $('s1').lastElementChild.textContent = S.sc[1]; $('s0').classList.toggle('on', !S.turn && !S.done); $('s1').classList.toggle('on', !!S.turn && !S.done);
   $('bag').textContent = T.bag(S.bag.length); $('log').innerHTML = S.log.slice(0, 6).map(([w, x, p]) => `${w ? 'Lise' : KIT.name() || T.you} : ${x} ${p}`).join('<br>');
-  const me = !busy && !S.turn && !S.done; $('undo').disabled = !me || !P.length; $('go').disabled = !me || !P.length; $('hint').disabled = !me; $('swap').disabled = !me; $('newg').toggleAttribute('data-ask', !S.done && S.b.some(Boolean)); $('swap').textContent = S.bag.length >= 7 ? T.swap : T.pass;
+  const me = !busy && !S.turn && !S.done; $('undo').disabled = !me || !P.length; $('go').disabled = !me || !P.length; $('hint').disabled = !me; $('swap').disabled = $('mel').disabled = !me; $('newg').toggleAttribute('data-ask', !S.done && S.b.some(Boolean)); $('swap').textContent = S.bag.length >= 7 ? T.swap : T.pass;
 }
 function fit() {
   const w = $('g').clientWidth, h = $('g').clientHeight, tall = innerWidth <= innerHeight;
   let c = tall ? Math.min((w - 8) / N, (h - 44 - 26 - 30) / (N + 1.3)) : Math.min((w - 186) / N, (h - 34 - 40) / (N + 1.35)); c = Math.floor(c);
-  $('g').style.setProperty('--c', c + 'px'); $('g').style.setProperty('--rk', Math.floor(Math.min(tall ? (w - 36) / 7 : (c * N - 50) / 7, c * (tall ? 1.6 : 1.3), 96)) + 'px');
+  $('g').style.setProperty('--c', c + 'px'); $('g').style.setProperty('--rk', Math.floor(Math.min(tall ? (w - 36) / 7 : (c * N - 156) / 7, c * (tall ? 1.8 : 1.3), 96)) + 'px');
 }
 addEventListener('resize', fit); addEventListener('kit-name', () => draw());
 
@@ -204,20 +211,20 @@ document.addEventListener('pointermove', e => {
 });
 const drop = e => {
   if (!d || e.pointerId !== d.id) return; const p = d; d = null; $('ghost')?.remove(); if (e.type === 'pointercancel' || busy || S.turn || S.done) return;
-  if (p.far) { const i = cell(e.clientX, e.clientY); if (i >= 0) put(p.k, i); return; }
+  if (p.far) { const i = cell(e.clientX, e.clientY), o = document.elementFromPoint(e.clientX, e.clientY)?.closest('#r [data-k]'); if (i >= 0) put(p.k, i); else if (o && +o.dataset.k !== p.k) move(p.k, +o.dataset.k); return; }
   if (Math.hypot(e.clientX - p.x, e.clientY - p.y) > 110) return;
   const t = Date.now(), key = p.k + ',' + p.i; if (KIT.easy && t - lastUp < 350 && key === drop.key) return; lastUp = t; drop.key = key;
   if (p.k >= 0) {
+    if (sel >= 0 && sel !== p.k) return move(sel, p.k);
     const back = P.findIndex(x => x.k === p.k); if (back >= 0) { P.splice(back, 1); tell(); return draw(); }
     if (aim >= 0) return put(p.k, aim);
-    if (sel >= 0 && sel !== p.k) { sel = p.k; return draw(); }
-    sel = sel === p.k ? -1 : p.k; return draw();
+    sel = sel === p.k ? -1 : p.k; if (!P.length) say(sel >= 0 ? T.held : S.b.some(Boolean) ? T.turn : T.start); return draw();
   }
   if (S.b[p.i]) return; const w = P.findIndex(x => x.i === p.i); if (w >= 0) { P.splice(w, 1); tell(); return draw(); }
   if (sel >= 0) return put(sel, p.i); aim = aim === p.i ? -1 : p.i; draw();
 };
 document.addEventListener('pointerup', drop); document.addEventListener('pointercancel', drop);
-$('size').onclick = levels; $('newg').onclick = () => { if (!busy) start(S.l); }; $('swap').onclick = swap; $('hint').onclick = hint; $('go').onclick = play; $('undo').onclick = () => { P.pop(); aim = -1; tell(); draw(); };
+$('size').onclick = levels; $('mel').onclick = shuffle; $('newg').onclick = () => { if (!busy) start(S.l); }; $('swap').onclick = swap; $('hint').onclick = hint; $('go').onclick = play; $('undo').onclick = () => { P.pop(); aim = -1; tell(); draw(); };
 
 try { S = JSON.parse(localStorage.getItem('mot-game')); } catch (e) {} if (!S || !S.b || S.b.length !== N * N) S = null;
 fit(); const had = !!S; if (had) { draw(); say(S.turn ? T.think : S.b.some(Boolean) ? T.turn : T.start); if (S.turn) busy = true; } else { start(0); levels(); }
