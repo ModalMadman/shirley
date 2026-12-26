@@ -152,23 +152,23 @@ const EASY = {
 };
 
 
-// Pat's own words for Shirley: tu, québécois, and the names of the buttons as they are written on them
+// Pat's own words: tu, québécois, and the names of the buttons as they are written on them
 const P = {
-  freecell: ['Shirley, faut que tu ranges toutes les cartes dans les quatre piles d’en haut à droite, une pile par sorte, de l’as au roi.', [
+  freecell: ['{Toi}, faut que tu ranges toutes les cartes dans les quatre piles d’en haut à droite, une pile par sorte, de l’as au roi.', [
     'Pèse sur une carte : a s’en va à la meilleure place. Pèse encore dessus pour l’envoyer ailleurs.',
     'Dans les colonnes, tu mets une carte sur une carte de l’autre couleur, un rang plus haut. Un 7 rouge sur un 8 noir, mettons.',
     'Les quatre cases d’en haut à gauche gardent chacune une carte en attendant. Essaye de pas toutes les remplir.',
     'Une colonne vide prend n’importe quelle carte.',
     '« Annule » défait ton dernier coup, autant de fois que tu veux. « Aide-moi » te montre un coup.',
     '« Recommence » repart la même donne. « Brasse les cartes » t’en donne une nouvelle.']],
-  solitaire: ['Shirley, range toutes les cartes dans les quatre piles d’en haut à droite, une pile par sorte, de l’as au roi.', [
+  solitaire: ['{Toi}, range toutes les cartes dans les quatre piles d’en haut à droite, une pile par sorte, de l’as au roi.', [
     'Pèse sur une carte : a s’en va à la meilleure place.',
     'Dans les colonnes, tu mets une carte sur une carte de l’autre couleur, un rang plus haut. Un 7 rouge sur un 8 noir, mettons.',
     'Pèse sur le paquet d’en haut à gauche pour tourner une carte. Quand y est vide, pèse dessus pour le reprendre, autant de fois que tu veux.',
     'Une colonne vide prend juste un roi.',
     '« Annule » défait ton dernier coup. « Aide-moi » te montre un coup.',
     'Toutes les parties se gagnent. Lâche pas.']],
-  crapette: ['Shirley, vide ta crapette pis ta main avant Paddy.', [
+  crapette: ['{Toi}, vide ta crapette pis ta main avant Paddy.', [
     'Ta crapette, c’est la grosse pile. On voit juste la carte du dessus.',
     'Au milieu, les piles montent de l’as au roi, peu importe la sorte. En dessous de chaque pile, tu vois la carte qu’a veut. Un as part une nouvelle pile.',
     'Pèse sur une carte pour la jouer au milieu : celle de ta crapette en premier, après ça ta main ou le dessus de tes quatre piles.',
@@ -181,7 +181,7 @@ const P = {
     'Un joker remplace n’importe quelle carte. Pèse dessus, pis pèse sur une pile du milieu. Ceux de ta crapette sont mis de côté pour plus tard. Tu peux aussi en discarter un.',
     'La plus basse crapette commence. Si personne peut plus jouer pantoute, c’est nul.',
     'Le piton en bas place ta main de l’as au roi. « Fais-le taire » ferme la trappe à Paddy.']],
-  'dame-de-pique': ['Shirley, finis avec le moins de points possible.', [
+  'dame-de-pique': ['{Toi}, finis avec le moins de points possible.', [
     'Chaque cœur vaut 1 point. La dame de pique en vaut 13.',
     'Au début de la manche, pèse sur 3 cartes à donner, pis sur le piton pour les passer. Débarrasse-toi de tes cartes dangereuses.',
     'Pèse sur une carte pour la jouer. Faut que tu fournisses la sorte demandée si t’en as. Les cartes que tu peux pas jouer sont plus pâles.',
@@ -189,66 +189,66 @@ const P = {
     'Si t’as pas la sorte demandée, joue ce que tu veux. C’est le temps de donner un cœur ou la dame de pique !',
     'Si tu ramasses tous les cœurs pis la dame de pique, les trois autres mangent 26 points.',
     'La partie finit quand quelqu’un arrive à 100 points. Le plus p’tit total gagne.']],
-  jigsaw: ['Shirley, refais l’image, un morceau à la fois.', []],
-  mahjong: ['Shirley, enlève toutes les tuiles, deux par deux.', [
+  jigsaw: ['{Toi}, refais l’image, un morceau à la fois.', []],
+  mahjong: ['{Toi}, enlève toutes les tuiles, deux par deux.', [
     'Pèse sur une tuile, pis sur une autre pareille. Les deux s’en vont.',
     'Tu peux prendre une tuile si y a rien dessus pis si son côté gauche ou son côté droit est libre.',
     'Les tuiles pâles, tu peux les prendre. Les grises sont pognées pour tout de suite.',
     '« Aide-moi » te montre une paire. « Annule » remet la dernière paire.',
     '« Change la grandeur » te donne trois choix. Chaque grandeur garde sa partie. Dans Facile, les tuiles sont grosses pis tu restes jamais pognée.',
     'Si y reste pus de paire, le jeu t’offre de brasser les tuiles.']],
-  nonograms: ['Shirley, noircis les bonnes cases pour faire sortir un dessin caché.', [
+  nonograms: ['{Toi}, noircis les bonnes cases pour faire sortir un dessin caché.', [
     'Les chiffres disent combien de cases noires se suivent dans la rangée ou la colonne, dans l’ordre.',
     'Entre deux groupes, y a toujours au moins une case vide.',
     'Pèse sur « Noircis », pis sur chaque case à noircir. Pèse encore dessus pour l’effacer.',
     'Pèse sur « Fais un X » pour marquer les cases qui restent vides. Ça aide en masse.',
     'Commence par les plus gros chiffres. Dans une rangée de 5, un « 5 » remplit toute.',
     '« Choisis une grille » te donne la liste. Commence par les 5 sur 5.']],
-  minesweeper: ['Shirley, ouvre toutes les cases sans peser sur une mine.', [
+  minesweeper: ['{Toi}, ouvre toutes les cases sans peser sur une mine.', [
     'Choisis « Creuse », pis pèse sur une case pour l’ouvrir. La première est jamais dangereuse.',
     'Un chiffre dit combien de mines se cachent dans les 8 cases autour.',
-    'Quand tu sais où est une mine, garde ton bâton sur la case jusqu’à ce qu’un drapeau sorte. Ou choisis « Drapeau », pis pèse sur la case.',
+    'Quand tu sais où est une mine, garde ton {doigt} sur la case jusqu’à ce qu’un drapeau sorte. Ou choisis « Drapeau », pis pèse sur la case.',
     'Un drapeau empêche d’ouvrir la case. Pour l’enlever, fais la même affaire.',
     'Quand un chiffre a tous ses drapeaux, pèse dessus pour ouvrir les autres cases autour.',
     'Si tu pèses sur une mine, « Continue » te laisse finir ta partie.',
     'Commence par Facile.']],
-  blockfall: ['Shirley, remplis des rangées complètes avec les pièces qui tombent.', [
-    'Mets ton bâton sur le jeu pis glisse : la pièce te suit. A t’attend tant que tu la tiens.',
+  blockfall: ['{Toi}, remplis des rangées complètes avec les pièces qui tombent.', [
+    'Mets ton {doigt} sur le jeu pis glisse : la pièce te suit. A t’attend tant que tu la tiens.',
     'Glisse vers le bas pour la descendre.',
     'Donne un p’tit coup sur le jeu pour tourner la pièce.',
     'Les pitons font la même affaire. « Lâche-la » envoye la pièce jusqu’en bas d’un coup.',
     'Les pointillés montrent où la pièce va tomber.',
     'Une rangée pleine s’efface pis te donne des points.',
     'Le jeu finit quand la pile touche en haut. « Pause » l’arrête un boutte.']],
-  '2048': ['Shirley, colle les tuiles ensemble jusqu’à 2048.', [
-    'Glisse ton bâton vers la gauche, la droite, le haut ou le bas. Toutes les tuiles glissent de ce bord-là.',
+  '2048': ['{Toi}, colle les tuiles ensemble jusqu’à 2048.', [
+    'Glisse ton {doigt} vers la gauche, la droite, le haut ou le bas. Toutes les tuiles glissent de ce bord-là.',
     'Deux tuiles pareilles qui se touchent se collent : 2 pis 2 font 4, 4 pis 4 font 8.',
     'Une nouvelle tuile arrive après chaque coup.',
     'Un truc : garde ta plus grosse tuile dans un coin.',
     'La partie finit quand y a pus rien qui bouge. « Annule » défait un coup.']],
-  sudoku: ['Shirley, remplis la grille avec les chiffres de 1 à 9.', [
+  sudoku: ['{Toi}, remplis la grille avec les chiffres de 1 à 9.', [
     'Dans chaque rangée, chaque colonne pis chaque carré de 9 cases, chaque chiffre va juste une fois.',
     'Pèse sur une case, pis sur un chiffre à côté de la grille.',
     'Pèse sur « Efface » pour vider la case. Les chiffres du départ bougent pas.',
     'Si un chiffre est là deux fois, les deux deviennent rouges.',
     '« Aide-moi » remplit une case, ou te montre un chiffre qui va pas là.',
     '« Annule » défait ton dernier coup. « Change le niveau » te donne trois choix, pis chaque niveau garde sa grille.']],
-  'mots-caches': ['Shirley, trouve les mots cachés dans la grille.', [
+  'mots-caches': ['{Toi}, trouve les mots cachés dans la grille.', [
     'Pèse sur la première lettre d’un mot, pis sur sa dernière lettre. Le mot se fait encercler.',
     'La liste des mots est à côté de la grille. Ceux que t’as trouvés sont barrés.',
     'Dans Facile, les mots vont vers la droite ou vers le bas. Dans Moyen pis Difficile, y vont en travers aussi.',
     '« Aide-moi » fait clignoter la première lettre d’un mot.',
     '« Change la grandeur » te donne trois choix, pis chaque grandeur garde sa grille.']],
-  yum: ['Shirley, brasse les dés pis fais plus de points que Ginette.', [
+  yum: ['{Toi}, brasse les dés pis fais plus de points que Ginette.', [
     'Pèse sur « Brasse ». Pèse sur les dés que tu veux garder, pis brasse les autres. T’as trois coups par tour.',
     'Après ça, écris tes points sur une ligne. Chaque ligne sert une fois. Les points que ça donne sont en bleu pâle.',
-    'Pèse sur la ligne, pis encore dessus pour l’écrire. Comme ça, un coup de bâton de travers compte pas.',
+    'Pèse sur la ligne, pis encore dessus pour l’écrire. Comme ça, un coup de {doigt} de travers compte pas.',
     'De As à Six, tu comptes juste les dés de ce chiffre-là. À 63 points, t’as 35 de plus.',
     'Brelan, trois pareils ; carré, quatre pareils : tu comptes tous les dés. Main pleine, trois pareils pis deux pareils : 25.',
     'Petite suite, quatre de suite : 30. Grande suite, cinq de suite : 40. Yum, cinq pareils : 50. Chance, tous les dés.',
     'Un autre Yum quand ta ligne Yum est déjà pleine : 100 de plus.',
     '« Aide-moi » te montre quoi garder ou où écrire. « Annule » reprend ta dernière ligne.']],
-  cribbage: ['Shirley, rends-toi à 121 points avant Réjean.', [
+  cribbage: ['{Toi}, rends-toi à 121 points avant Réjean.', [
     'Tu reçois 6 cartes. Mets-en 2 dans le crib. Le crib va à toi une fois sur deux.',
     'Chacun joue une carte à son tour, pis on compte jusqu’à 31. Le roi, la dame pis le valet valent 10.',
     'En jouant, tu fais des points : 15 donne 2, 31 donne 2, une paire donne 2, une suite donne une par carte. La dernière carte donne 1.',
@@ -257,7 +257,7 @@ const P = {
     'Le valet de la même sorte que la carte virée donne 1. Si la carte virée est un valet, celui qui a le crib prend 2.',
     'Le jeu compte pour toi. Pèse sur « Continue » pour voir la suite.',
     '« Aide-moi » lève les cartes à jouer.']],
-  bridge: ['Shirley, toi pis Lise contre Réjean pis Ginette. Annoncez combien de levées vous allez faire, pis faites-les.', [
+  bridge: ['{Toi}, toi pis Lise contre Réjean pis Ginette. Annoncez combien de levées vous allez faire, pis faites-les.', [
     'Une partie, c’est 4 donnes. Chacun a 13 cartes. L’as compte 4 points, le roi 3, la dame 2, le valet 1.',
     'D’abord les enchères. Pèse sur un chiffre pis une sorte, pis sur « Dis ». 1♠, ça promet 7 levées avec pique comme atout : 6 de plus que le chiffre. SA, c’est sans atout.',
     'Faut toujours dire plus haut que le dernier : trèfle, carreau, cœur, pique, SA. Si t’as rien à dire, « Passe ». Trois passes de suite, c’est fini.',
@@ -266,21 +266,21 @@ const P = {
     'Une main est étalée sur la table : c’est le mort. Si c’est toi ou Lise qui a gagné les enchères, tu joues les deux mains.',
     '3SA, 4♥, 4♠, 5♣ pis 5♦ rapportent un gros bonus. À deux, ça prend à peu près 25 points.',
     '« Aide-moi » te dit quoi annoncer pis pourquoi, ou quelle carte jouer. « Annule » reprend ton dernier coup.']],
-  'cinq-lettres': ['Shirley, devine le mot de cinq lettres en six essais.', [
+  'cinq-lettres': ['{Toi}, devine le mot de cinq lettres en six essais.', [
     'Pèse sur cinq lettres pour écrire un vrai mot, pis pèse sur « Essaye-le ».',
     'Vert : la bonne lettre à la bonne place. Jaune : la lettre est dans le mot, mais ailleurs. Gris : a est pas dans le mot.',
     'Les lettres à côté de la grille prennent les mêmes couleurs.',
     'Les accents comptent pas : É, c’est E.',
     '« Aide-moi » te donne une lettre. « Efface » enlève la dernière.',
     'Dans Facile, la première lettre est donnée, pis les vertes restent là. « Change le niveau » te donne le choix.']],
-  'mots-croises': ['Shirley, trouve les mots avec les indices.', [
+  'mots-croises': ['{Toi}, trouve les mots avec les indices.', [
     'L’indice est à côté de la grille. Pèse sur les lettres pour écrire le mot.',
     'Pèse sur une case pour changer de mot. Si deux mots se croisent là, pèse encore dessus pour l’autre.',
     'Quand le mot est bon, y devient vert pis le jeu passe au prochain.',
     '« Autre mot » t’amène à un mot pas fini. « Efface » enlève une lettre. « Aide-moi » t’en donne une.',
     'Les accents comptent pas : É, c’est E.',
     'Dans Facile, t’as juste les lettres du mot, en gros. « Change le niveau » te donne trois choix.']],
-  'mot-a-mot': ['Shirley, fais des mots avec tes lettres, pis fais plus de points que Lise.', [
+  'mot-a-mot': ['{Toi}, fais des mots avec tes lettres, pis fais plus de points que Lise.', [
     'Pèse sur une de tes lettres, pis sur une case du jeu. Pèse sur une lettre que tu viens de mettre pour la reprendre.',
     'Pour changer tes lettres d’ordre, pèse sur une lettre, pis sur la place où tu la veux. « Mêle » les mélange, ça donne des idées.',
     'Le premier mot passe par l’étoile du milieu. Les autres doivent toucher un mot déjà là.',
@@ -304,5 +304,6 @@ Object.assign(RULES, {
   'mot-a-mot': ['Make words with your letters and score more than Lise. The words are French.', ['Press one of your letters, then a square. Press a letter you have just placed to take it back.', 'To reorder your letters, press a letter, then the place where you want it. Mix shuffles them.', 'The first word crosses the star in the middle. The others must touch a word already there.', 'Your letters all go in one row or one column, and every word they make must be good.', 'The game tells you the points. When you are happy, press Play.', 'Using all 7 letters at once gives 40 points more.', 'The letter with a star stands for any letter, but is worth nothing.', 'If the game does not know your word, you can tell it that it is a real one.', 'Help me places a word for you. Undo takes back your last letter. Change letters gives you new ones, but you miss your turn.']]
 });
 if (fr) { for (const k in P) { RULES[k][0] = P[k][0]; RULES[k][1] = P[k][1]; } EASY.jigsaw = PJ; delete EASY.nonograms; delete EASY.minesweeper; delete EASY.blockfall; }
+for (const k in RULES) { RULES[k][0] = KIT.f(RULES[k][0]); RULES[k][1] = RULES[k][1].map(KIT.f); }
 return { RULES, EASY };
 }

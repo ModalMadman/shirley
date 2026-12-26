@@ -6,7 +6,7 @@
 <title>Mahjong</title>
 <link rel="stylesheet" href="cards.css">
 <link rel="stylesheet" href="kit.css">
-<script src="kit.js"></script>
+<script src="who.js"></script><script src="kit.js"></script>
 </head>
 <body>
 <style>
@@ -29,7 +29,7 @@ header{width:100%;flex:none}
 <script>
 {
 const $ = id => document.getElementById(id), fr = KIT.lang === 'fr', EASY = KIT.easy;
-const T = fr ? { undo: 'Annule', hint: 'Aide-moi', newg: 'Recommence', size: 'Change la grandeur', again: 'Une autre', go: k => `Partie commencée, reste ${k} tuiles`, left: n => `${n} tuiles`, pick: 'Choisis la grandeur', lv: [['Facile', 'Grosses tuiles, tu restes jamais pognée'], ['Moyen', 'Environ 80 tuiles'], ['Classique', 'La tortue, 144 petites tuiles']], close: 'Ferme', cancel: 'Laisse faire', won: 'Bravo !', wonP: 'Toutes les tuiles sont parties.', stuck: 'T’es pognée', stuckP: 'Brasse les tuiles qui restent, ou annule quelques coups.', mix: 'Brasse les tuiles', onlyP: 'Annule quelques coups pis essaye autrement.', winds: 'ESON' }
+const T = fr ? { undo: 'Annule', hint: 'Aide-moi', newg: 'Recommence', size: 'Change la grandeur', again: 'Une autre', go: k => `Partie commencée, reste ${k} tuiles`, left: n => `${n} tuiles`, pick: 'Choisis la grandeur', lv: [['Facile', KIT.f('Grosses tuiles, tu restes jamais pognée')], ['Moyen', 'Environ 80 tuiles'], ['Classique', 'La tortue, 144 petites tuiles']], close: 'Ferme', cancel: 'Laisse faire', won: 'Bravo !', wonP: 'Toutes les tuiles sont parties.', stuck: KIT.f('T’es pognée'), stuckP: 'Brasse les tuiles qui restent, ou annule quelques coups.', mix: 'Brasse les tuiles', onlyP: 'Annule quelques coups pis essaye autrement.', winds: 'ESON' }
   : { undo: '\u21B6 Undo', hint: 'Hint', newg: 'New game', size: 'Change size', again: 'Another', go: k => `Game under way, ${k} tiles left`, left: n => `${n} tiles`, pick: 'Which size?', lv: [['Easy', 'Big tiles, you never get stuck'], ['Medium', 'About 80 tiles'], ['Classic', 'The turtle, 144 small tiles']], close: 'Close', cancel: 'Cancel', won: 'Well done!', wonP: 'Every tile is gone.', stuck: 'No pairs left', stuckP: 'You can shuffle the tiles that are left, or undo a few moves.', mix: 'Shuffle', onlyP: 'Undo a few moves and try another way.', winds: 'ESWN' };
 $('undo').textContent = T.undo; $('hint').textContent = T.hint; $('newg').textContent = T.newg; $('size').textContent = T.size; $('lh').textContent = T.pick; $('lx').textContent = T.cancel;
 document.querySelectorAll('.lv').forEach((b, i) => { b.onclick = () => { $('lev').classList.remove('on'); resize(i); }; });

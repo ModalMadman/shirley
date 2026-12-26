@@ -1,13 +1,16 @@
 /* Shared by every game: the look (day or night), the language, and French words for the games written in English. */
 {
-// whose arcade this is. The two arcades are the same package; only this line, and the names in the words, differ.
-const WHO = {"id": "shirley", "call": "Shirley", "hand": "right", "store": "shirley:", "mot": true, "icon": ["la lettre S", "the letter S"]};
-// both arcades live at the same address, so the second one keeps its saved games under its own names
+// whose arcade this is: everything personal is in who.js. All the other files are the same in every arcade.
+const WHO = self.WHO;
+// words that change with the person: {Toi} {toi} her name, {doigt} finger or stick, and the masculine for a man
+const f = s => { if (typeof s !== 'string') return s; const c = WHO.call; s = s.replace(/\{Toi\}/g, c[0].toUpperCase() + c.slice(1)).replace(/\{toi\}/g, c).replace(/\{doigt\}/g, WHO.touch); return WHO.m ? s.replace(/pognée(?![a-zé])/g, 'pogné').replace(/mal prise/g, 'mal pris').replace(/assise/g, 'assis').replace(/t’es contente/g, 't’es content') : s; };
+// the arcades live at the same address, so each one but Jean's keeps its saved games under its own names
 if (WHO.store) { const P = Storage.prototype, g = P.getItem, s = P.setItem, r = P.removeItem; P.getItem = function (k) { return g.call(this, WHO.store + k); }; P.setItem = function (k, v) { s.call(this, WHO.store + k, v); }; P.removeItem = function (k) { r.call(this, WHO.store + k); }; }
 const get = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
-// French unless someone has chosen English with the button in the menu
-const lang = !WHO.fr && get('lang-chosen', '') && get('dame-lang', '') === 'en' ? 'en' : 'fr';
-try { localStorage.setItem('dame-lang', lang); } catch (e) {}
+// the person's own language (who.js) until the button in Réglages changes it. Some games may stay in French (frGames).
+const own = WHO.fr ? 'fr' : get('lang-chosen', '') ? (get('dame-lang', '') === 'en' ? 'en' : 'fr') : WHO.lang || 'fr';
+const page = location.pathname.split('/').pop().replace('.html', ''), frOnly = id => (WHO.frGames || []).includes(id), lang = frOnly(page) ? 'fr' : own;
+try { localStorage.setItem('dame-lang', own); } catch (e) {}
 document.documentElement.lang = lang;
 document.documentElement.dataset.skin = get('freecell-skin', 'auto');
 // the hand she plays with: her own to begin with (see WHO), then the switch in Réglages. Every game follows it.
@@ -26,7 +29,7 @@ const FR = {
   'Fill': 'Noircis', 'Cross': 'Fais un X', 'Puzzles': 'Choisis une grille', 'Next puzzle': 'La suivante', 'Solved!': 'Réussi !', 'Random shapes': 'Formes au hasard', 'Random': 'Au hasard', 'New random': 'Une autre au hasard', 'Mixed': 'Mélangées', 'Symmetric only': 'Symétriques', 'Asymmetric only': 'Asymétriques',
   'Tap a square to mark it, or drag to mark a line.': 'Pèse sur une case pour la marquer.',
   'Easy': 'Facile', 'Medium': 'Moyen', 'Hard': 'Difficile', 'Time': 'Temps', 'Dig': 'Creuse', 'Flag': 'Drapeau', 'Mine struck': 'Une mine !',
-  'Tap to dig, hold to flag. Tap a number to clear around it once its mines are flagged.': 'Pèse pour creuser, garde ton bâton sur la case pour un drapeau.',
+  'Tap to dig, hold to flag. Tap a number to clear around it once its mines are flagged.': 'Pèse pour creuser, garde ton {doigt} sur la case pour un drapeau.',
   'Tap to flag, hold to dig. Tap a number to clear around it once its mines are flagged.': 'Pèse pour un drapeau.',
   'Score': 'Points', 'Lines': 'Lignes', 'Level': 'Niveau', 'Next': 'Suivante', 'Best': 'Record', 'Drop': 'Lâche-la', 'Reset': 'Recommence', 'Pause': 'Pause', 'Resume': 'Continue',
   'Start': 'Commence', 'Start over': 'Recommence', 'Start over?': 'Tu recommences ?', 'No, keep playing': 'Non, je continue', 'Yes, start over': 'Oui, efface', 'Keep playing': 'Continue', 'Paused': 'Pause', 'Stacked out': 'C’est plein !', 'Play again': 'Rejoue',
@@ -47,7 +50,7 @@ function tr(s) {
   const t = s.trim(); if (!t) return s;
   let o = FR[t];
   if (o == null) for (const [r, x] of RULES) if (r.test(t)) { o = t.replace(r, x); break; }
-  return o == null ? s : s.replace(t, () => o);
+  return o == null ? s : s.replace(t, () => f(o));
 }
 if (lang === 'fr' && document.documentElement.dataset.words !== 'own') {
   const done = new WeakMap();
@@ -56,7 +59,7 @@ if (lang === 'fr' && document.documentElement.dataset.words !== 'own') {
 }
 // ---------- easy touch: for a hand that shakes. A press counts for the button it began on, even if the finger or pointer slides;
 // a double bounce counts once; and starting over always asks first. ----------
-const easy = get('easy-touch', '1') === '1', H = document.documentElement;
+const easy = get('easy-touch', WHO.easy === false ? '0' : '1') === '1', H = document.documentElement;
 const $ = q => document.querySelector(q), t = q => ($(q)?.textContent || '').trim();
 // starting over always asks first
 const loses = b => {
@@ -93,7 +96,7 @@ if (easy || shell) {
 if (railed) { let lastP = 0; const mark = () => { lastP = Date.now(); }; document.addEventListener('pointerdown', mark, true); document.addEventListener('pointerup', mark, true);
   document.addEventListener('click', e => { if (e.isTrusted && e.detail && e.target.nodeName !== 'INPUT' && Date.now() - lastP > 700) { e.stopImmediatePropagation(); e.preventDefault(); } }, true); }
 // Pat says something in his place beside the game. With a key, he says it only once on this device.
-const pat = (text, key) => { try { return !!parent.PAT && parent.PAT.say(text, key); } catch (e) { return false; } };
+const pat = (text, key) => { try { return !!parent.PAT && parent.PAT.say(f(text), key); } catch (e) { return false; } };
 const name = () => get('player-name', '').replace(/[<>&"]/g, '').trim().slice(0, 14);   // the player's name, chosen in the arcade's bar
-window.KIT = { who: WHO, lang, get, easy, name, railed, pat, press: go, get hand() { return hand(); } };
+window.KIT = { who: WHO, f, frOnly, lang, get, easy, name, railed, pat, press: go, get hand() { return hand(); } };
 }

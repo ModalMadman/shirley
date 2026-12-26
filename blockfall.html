@@ -100,7 +100,7 @@ button:focus-visible{outline:2.5px solid var(--chalk);outline-offset:2px}
 @media (max-height:640px){ .help{display:none} h1{font-size:24px} .pad button{min-height:46px} }
 </style>
 <link rel="stylesheet" href="kit.css">
-<script src="kit.js"></script>
+<script src="who.js"></script><script src="kit.js"></script>
 <script>
 /* Keeps the game in progress when the game or the app is closed. */
 {let take=null;const K='blockfall-now';
@@ -439,7 +439,7 @@ window.claude={hot:{snapshot:f=>{take=f},ready:start=>{let d={};try{d=JSON.parse
       $('over-text').textContent = 'Score ' + S.score + ' · level ' + S.level;
       $('over-btn').textContent = 'Resume';
     } else {
-      $('over-title').textContent = 'Blockfall';
+      $('over-title').textContent = (window.KIT && KIT.who.blocs) || 'Blockfall';
       $('over-text').textContent = 'Fill a row to clear it. The stack must not reach the top.' + (best ? ' Best ' + best + '.' : '');
       $('over-btn').textContent = 'Start';
     }
@@ -576,6 +576,7 @@ window.claude={hot:{snapshot:f=>{take=f},ready:start=>{let d={};try{d=JSON.parse
   }
 
   // Pat's one tip, the first time she starts a game
+  if (window.KIT && KIT.who.blocs) { document.title = document.querySelector('h1').textContent = $('over-title').textContent = KIT.who.blocs; }
   function tip(){ if (window.KIT && KIT.lang !== 'en') KIT.pat('Pèse sur Lâche-la, pis la pièce descend jusqu’en bas d’un coup.', 'bf-drop'); }
   $('over-btn').addEventListener('click', function(){
     if (confirmReset){ confirmReset = false; S.paused = false; }

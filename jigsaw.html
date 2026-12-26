@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Casse-tête</title>
 <link rel="stylesheet" href="kit.css">
-<script src="kit.js"></script>
+<script src="who.js"></script><script src="kit.js"></script>
 </head>
 <body>
 <style>
@@ -101,8 +101,8 @@ main{height:100%;display:flex;flex-direction:column}
 <script>
 {
 const T = {
-  fr: { mh: 'Shirley’s casse-têtes', cam: 'Prends ton casse-tête en photo', lib: 'Choisis une photo', tip: 'Mets ton casse-tête au milieu de la photo.', hd: 'Choisis une image', back: 'Change d’image', edges: 'Bords', show: 'Montre l’image', hide: 'Cache l’image', hint: 'Aide-moi', again: 'Fais-en un autre', ask: 'Choisis combien de morceaux', askNew: 'Ou recommence avec :', go: (a, b) => `Continue (${a} sur ${b})`, no: 'Laisse faire', rm: 'Efface', rmQ: 'Tu effaces cette photo ?', rmP: 'Le casse-tête va partir du jeu.', rmNo: 'Garde-la', rmYes: 'Efface-la', now: 'Pèse sur sa place', count: (a, b) => `${a} sur ${b}`, prog: (a, b) => a === b ? 'Fini' : `${a} sur ${b}`, fresh: 'Commence-le', bad: 'Cette photo-là s’ouvre pas. Essaye une autre photo.' },
-  en: { mh: 'Shirley’s puzzles', cam: 'Photograph your puzzle', lib: 'Choose a photo', tip: 'Put your puzzle in the middle of the photo.', hd: 'Choose a picture', back: 'Change picture', edges: 'Edges', show: 'Show picture', hide: 'Hide picture', hint: 'Help me', again: 'Do another one', ask: 'Choose how many pieces', askNew: 'Or start again with:', go: (a, b) => `Continue (${a} of ${b})`, no: 'Cancel', rm: 'Delete', rmQ: 'Delete this photo?', rmP: 'The puzzle will be removed from the game.', rmNo: 'Keep it', rmYes: 'Delete it', now: 'Press its place', count: (a, b) => `${a} of ${b}`, prog: (a, b) => a === b ? 'Finished' : `${a} of ${b}`, fresh: 'Start it', bad: 'This photo will not open. Try another photo.' }
+  fr: { mh: KIT.who.shelf[0], cam: 'Prends ton casse-tête en photo', lib: 'Choisis une photo', tip: 'Mets ton casse-tête au milieu de la photo.', hd: 'Choisis une image', back: 'Change d’image', edges: 'Bords', show: 'Montre l’image', hide: 'Cache l’image', hint: 'Aide-moi', again: 'Fais-en un autre', ask: 'Choisis combien de morceaux', askNew: 'Ou recommence avec :', go: (a, b) => `Continue (${a} sur ${b})`, no: 'Laisse faire', rm: 'Efface', rmQ: 'Tu effaces cette photo ?', rmP: 'Le casse-tête va partir du jeu.', rmNo: 'Garde-la', rmYes: 'Efface-la', now: 'Pèse sur sa place', count: (a, b) => `${a} sur ${b}`, prog: (a, b) => a === b ? 'Fini' : `${a} sur ${b}`, fresh: 'Commence-le', bad: 'Cette photo-là s’ouvre pas. Essaye une autre photo.' },
+  en: { mh: KIT.who.shelf[1], cam: 'Photograph your puzzle', lib: 'Choose a photo', tip: 'Put your puzzle in the middle of the photo.', hd: 'Choose a picture', back: 'Change picture', edges: 'Edges', show: 'Show picture', hide: 'Hide picture', hint: 'Help me', again: 'Do another one', ask: 'Choose how many pieces', askNew: 'Or start again with:', go: (a, b) => `Continue (${a} of ${b})`, no: 'Cancel', rm: 'Delete', rmQ: 'Delete this photo?', rmP: 'The puzzle will be removed from the game.', rmNo: 'Keep it', rmYes: 'Delete it', now: 'Press its place', count: (a, b) => `${a} of ${b}`, prog: (a, b) => a === b ? 'Finished' : `${a} of ${b}`, fresh: 'Start it', bad: 'This photo will not open. Try another photo.' }
 }[KIT.lang];
 const PICS = [['village', 'Village en hiver', 'Winter village'], ['balloons', 'Montgolfières', 'Balloons'], ['harbour', 'Le port', 'The harbour'], ['garden', 'Le jardin', 'The garden'], ['shelf', 'Les étagères', 'The shelves'], ['quilt', 'La courtepointe', 'The quilt']]
   .map(([id, f, e]) => ({ id, src: `pic-${id}.jpg`, name: KIT.lang === 'fr' ? f : e }));
@@ -141,7 +141,7 @@ const pat = (t, k) => KIT.lang === 'fr' && KIT.pat(t, k);
 function invite() {
   let busy = false; try { busy = !!parent.document.querySelector('.dlg:not([hidden])'); } catch (e) {}
   if (S) return; if (busy && KIT.railed) return void setTimeout(invite, 700);
-  pat('Shirley, t’as fini un vrai casse-tête ? Prends-le en photo, pis refais-le icitte.', 'jig-photo');
+  pat('{Toi}, t’as fini un vrai casse-tête ? Prends-le en photo, pis refais-le icitte.', 'jig-photo');
 }
 // deleting a photo always asks first
 const forget = id => { delete games[id]; delete done[id]; };
@@ -328,7 +328,7 @@ function put(i, x, y) {
 }
 function won(still) {
   $('full').classList.add('on'); els.forEach(e => { e.style.zIndex = 1; }); boardEl.style.zIndex = 5; boardEl.style.background = 'none'; $('ghost').style.display = 'none'; $('bravo').hidden = false; for (const k of ['edges', 'model', 'hint']) $(k).disabled = true;
-  if (!still && done[S.id]) pat('Deux fois le même casse-tête. Chapeau, Shirley !');
+  if (!still && done[S.id]) pat('Deux fois le même casse-tête. Chapeau, {toi} !');
 }
 function unlight() { document.querySelectorAll('.lit').forEach(e => e.classList.remove('lit')); $('spot')?.remove(); boardEl.style.zIndex = ''; }
 $('hint').onclick = () => {
