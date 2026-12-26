@@ -131,12 +131,13 @@ button{touch-action:none}
 #cabs{grid-template-rows:repeat(9,1fr);gap:6px}
 @media(max-aspect-ratio:11/10) and (max-width:600px){.cab{padding:4px 6px}.cab b{font-size:19px}.cab small{font-size:12.5px;line-height:1.1;margin-top:1px}#menu{gap:6px}#set{min-height:52px}#news{font-size:15px;padding:6px 10px}.sign{font-size:38px}}
 @media(min-aspect-ratio:11/10){#cabs{grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(3,1fr);gap:11px}}
+#instf{border:0;border-radius:32px;background:var(--k-acc);color:#1a1400;font-weight:700;font-size:21px;min-height:58px;padding:0 24px;touch-action:none}#instf[hidden],#news[hidden]{display:none}
 </style>
 
 <main id="menu">
   <h1 class="sign">Shirley’s arcade<i></i></h1>
   <div id="cabs"></div>
-  <div id="foot"><button id="set"></button><p id="news"></p></div>
+  <div id="foot"><button id="set"></button><button id="instf" hidden></button><p id="news"></p></div>
 </main>
 <section id="room" hidden>
   <div id="rail">
@@ -146,7 +147,7 @@ button{touch-action:none}
   </div>
 </section>
 <div class="dlg" id="rules" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="rh"><div id="rt"><h2 id="rh"></h2><p class="goal" id="rg"></p><div id="rd"></div><ol id="rl"></ol></div><div class="two"><button id="ok"></button><button id="okx" class="plain"></button></div></div></div>
-<div class="dlg" id="sets" hidden><div class="box" role="dialog" aria-modal="true"><div><h2 id="sh"></h2><button class="hand" id="hand"></button><button id="skin"></button><button id="easy"></button><button id="who0"></button><button id="lang"></button><button id="tuto"></button><button id="inst" hidden></button><button id="last"></button><p class="ver" id="ver" data-v="2026-12-26.5023"></p></div><button id="sx"></button></div></div>
+<div class="dlg" id="sets" hidden><div class="box" role="dialog" aria-modal="true"><div><h2 id="sh"></h2><button class="hand" id="hand"></button><button id="skin"></button><button id="easy"></button><button id="who0"></button><button id="lang"></button><button id="tuto"></button><button id="inst" hidden></button><button id="last"></button><p class="ver" id="ver" data-v="2026-12-26.5024"></p></div><button id="sx"></button></div></div>
 <div class="dlg say" id="say" hidden><div class="box" role="dialog" aria-modal="true"><div><p class="who">Pat</p><p id="sayp"></p><div id="sayx"></div></div><div class="two"><button id="sayb"></button><button id="sayc" class="plain"></button></div></div></div>
 <div id="up" hidden aria-hidden="true"><svg viewBox="0 0 60 90" width="60" height="90"><path d="M30 4 56 34H40V86H20V34H4Z" fill="#ffcc00" stroke="#1a1400" stroke-width="4" stroke-linejoin="round"/></svg></div>
 
@@ -160,7 +161,7 @@ const side = () => fr ? (hand === 'left' ? 'gauche' : 'droite') : hand;
 const W = fr
   ? { out: 'Menu', how: 'Règles', ok: 'Ferme', set: 'Réglages', close: 'Ferme', hand: () => `Main : ${side()}`, look: 'Apparence', skins: { auto: 'auto', day: 'jour', night: 'nuit' }, easy: v => `Toucher facile : ${v ? 'oui' : 'non'}`, other: 'Langue / Language : français', tuto: 'Revois le mot de Pat', name: 'Ton nom', cancel: 'Annule', inst: 'Installe l’arcade', last: 'Ai-je la dernière ?' }
   : { out: 'Menu', how: 'Rules', ok: 'Close', set: 'Settings', close: 'Close', hand: () => `Hand: ${side()}`, look: 'Look', skins: { auto: 'auto', day: 'day', night: 'night' }, easy: v => `Easy touch: ${v ? 'on' : 'off'}`, other: 'Language / Langue: English', tuto: 'See Pat’s note again', name: 'Your name', cancel: 'Cancel', inst: 'Install the arcade', last: 'Do I have the latest?' };
-const ED = {"n": 1, "fr": "Pat jase moins, pis « Ai-je la dernière ? » est dans Réglages.", "en": "Pat talks less, and Do I have the latest? is in Settings."};
+const ED = {"n": 2, "fr": "Pat explique mieux comment installer l’arcade.", "en": "Pat explains better how to install the arcade."};
 const { RULES, EASY } = ARCADE_RULES(fr);
 
 // ---------- the front page ----------
@@ -210,13 +211,13 @@ function words() {
   H.dataset.hand = hand; H.dataset.skin = skin;
   $('set').innerHTML = GEAR + W.set; $('sh').textContent = W.set; $('sx').textContent = W.close; $('okx').textContent = W.close;
   $('hand').textContent = W.hand(); $('skin').textContent = `${W.look}${fr ? ' ' : ''}: ${W.skins[skin]}`; $('easy').textContent = W.easy(KIT.easy); $('lang').textContent = W.other; if (KIT.who.fr) $('lang').style.display = 'none'; $('tuto').textContent = W.tuto;
-  $('who0').textContent = `${W.name}${fr ? ' ' : ''}: ${KIT.name() || '…'}`; $('inst').textContent = W.inst; $('last').textContent = W.last; $('ver').textContent = `${fr ? 'Édition' : 'Edition'} ${ED.n}`; $('news').innerHTML = KIT.who.id === 'lili' ? '<b>Pat :</b> J’t’ai fait une arcade, Shirley. Bon jeu !' : NEWS + (fr && !KIT.who.mot ? '' : side() + '.');
+  $('who0').textContent = `${W.name}${fr ? ' ' : ''}: ${KIT.name() || '…'}`; $('inst').textContent = $('instf').textContent = W.inst; $('last').textContent = W.last; $('ver').textContent = `${fr ? 'Édition' : 'Edition'} ${ED.n}`; $('news').innerHTML = KIT.who.id === 'lili' ? '<b>Pat :</b> J’t’ai fait une arcade, Shirley. Bon jeu !' : NEWS + (fr && !KIT.who.mot ? '' : side() + '.');
 }
 $('set').onclick = () => { $('sets').hidden = false; }; $('sx').onclick = () => { $('sets').hidden = true; };
 $('hand').onclick = () => { hand = hand === 'left' ? 'right' : 'left'; set('hand', hand); words(); try { frame?.contentWindow.dispatchEvent(new Event('kit-hand')); } catch (e) {} };
 $('skin').onclick = () => { skin = SK[(SK.indexOf(skin) + 1) % 3]; set('freecell-skin', skin); words(); };
-$('lang').onclick = () => { set('dame-lang', fr ? 'en' : 'fr'); set('lang-chosen', '1'); location.reload(); };
-$('easy').onclick = () => { set('easy-touch', KIT.easy ? '0' : '1'); location.reload(); };
+$('lang').onclick = () => { set('dame-lang', fr ? 'en' : 'fr'); set('lang-chosen', '1'); again(); };
+$('easy').onclick = () => { set('easy-touch', KIT.easy ? '0' : '1'); again(); };
 $('tuto').onclick = () => { $('sets').hidden = true; tutorial(); };
 $('inst').onclick = () => { $('sets').hidden = true; install(); }; $('last').onclick = () => { $('sets').hidden = true; check(); };
 $('ver').onclick = () => { const v = $('ver'), e = `${fr ? 'Édition' : 'Edition'} ${ED.n}`; v.textContent = v.textContent === e ? `${e} · ${v.dataset.v}` : e; };   // the long number is for Patrick
@@ -227,7 +228,8 @@ $('nx').onclick = () => { $('nm').blur(); box.hidden = true; };
 box.querySelector('form').onsubmit = e => { e.preventDefault(); set('player-name', $('nm').value); $('nm').blur(); box.hidden = true; words(); try { frame?.contentWindow.dispatchEvent(new Event('kit-name')); } catch (x) {} };
 const framed = (() => { try { return self !== top; } catch (e) { return true; } })();
 const ios = /iPad|iPhone/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1), home = navigator.standalone === true || matchMedia('(display-mode:standalone)').matches;
-$('inst').hidden = framed || home || !ios;
+$('inst').hidden = framed || home || !ios; $('instf').hidden = $('inst').hidden; $('news').hidden = !$('inst').hidden; $('instf').onclick = () => install();
+const again = () => { try { sessionStorage.setItem('inst', 'skip'); } catch (e) {} location.reload(); };
 words();
 
 // ---------- Pat: he speaks seldom, always in the same place, and never over the game ----------
@@ -344,7 +346,8 @@ $('ok').onclick = () => { const r = $('rt'); if (more()) { r.scrollTop += r.clie
 addEventListener('hashchange', show); addEventListener('pagehide', () => { set('walk-played', played); try { frame?.contentWindow.dispatchEvent(new Event('pagehide')); } catch (e) {} }); show();
 { // first opening: the install steps in Safari on an iPad or a phone, Pat's hello everywhere else. After an update, one line says what changed.
   const old = KIT.get('edition', ''), known = KIT.get('tuto', '') === '2'; set('edition', ED.n); if (known && old !== String(ED.n)) $('news').innerHTML = `<b>Pat${fr ? '\u00a0' : ''}:</b> ${fr ? `T’as l’édition ${ED.n}. ${ED.fr}` : `You have edition ${ED.n}. ${ED.en}`}`;
-  let told = false; try { told = sessionStorage.getItem('inst') === '1'; sessionStorage.setItem('inst', '1'); } catch (e) {}
+  // in Safari the steps come back every time the page is opened, except when a setting has just reloaded it, and a button keeps them at hand
+  let told = false; try { told = sessionStorage.getItem('inst') === 'skip'; sessionStorage.removeItem('inst'); } catch (e) {}
   if (!framed && ios && !home) { if (!told) { if (now) location.hash = ''; install(); } } else if (!known && !framed) { if (now) location.hash = ''; tutorial(); } }
 
 // ---------- offline and updates: every game comes in one package, so all of them change together ----------
