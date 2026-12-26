@@ -147,7 +147,7 @@ button{touch-action:none}
   </div>
 </section>
 <div class="dlg" id="rules" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="rh"><div id="rt"><h2 id="rh"></h2><p class="goal" id="rg"></p><div id="rd"></div><ol id="rl"></ol></div><div class="two"><button id="ok"></button><button id="okx" class="plain"></button></div></div></div>
-<div class="dlg" id="sets" hidden><div class="box" role="dialog" aria-modal="true"><div><h2 id="sh"></h2><button class="hand" id="hand"></button><button id="skin"></button><button id="easy"></button><button id="who0"></button><button id="lang"></button><button id="tuto"></button><button id="inst" hidden></button><button id="last"></button><p class="ver" id="ver" data-v="2026-12-26.5024"></p></div><button id="sx"></button></div></div>
+<div class="dlg" id="sets" hidden><div class="box" role="dialog" aria-modal="true"><div><h2 id="sh"></h2><button class="hand" id="hand"></button><button id="skin"></button><button id="easy"></button><button id="who0"></button><button id="lang"></button><button id="tuto"></button><button id="inst" hidden></button><p class="ver" id="ver" data-v="2026-12-26.5026"></p></div><button id="sx"></button></div></div>
 <div class="dlg say" id="say" hidden><div class="box" role="dialog" aria-modal="true"><div><p class="who">Pat</p><p id="sayp"></p><div id="sayx"></div></div><div class="two"><button id="sayb"></button><button id="sayc" class="plain"></button></div></div></div>
 <div id="up" hidden aria-hidden="true"><svg viewBox="0 0 60 90" width="60" height="90"><path d="M30 4 56 34H40V86H20V34H4Z" fill="#ffcc00" stroke="#1a1400" stroke-width="4" stroke-linejoin="round"/></svg></div>
 
@@ -159,9 +159,9 @@ const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 let hand = KIT.hand;
 const side = () => fr ? (hand === 'left' ? 'gauche' : 'droite') : hand;
 const W = fr
-  ? { out: 'Menu', how: 'Règles', ok: 'Ferme', set: 'Réglages', close: 'Ferme', hand: () => `Main : ${side()}`, look: 'Apparence', skins: { auto: 'auto', day: 'jour', night: 'nuit' }, easy: v => `Toucher facile : ${v ? 'oui' : 'non'}`, other: 'Langue / Language : français', tuto: 'Revois le mot de Pat', name: 'Ton nom', cancel: 'Annule', inst: 'Installe l’arcade', last: 'Ai-je la dernière ?' }
-  : { out: 'Menu', how: 'Rules', ok: 'Close', set: 'Settings', close: 'Close', hand: () => `Hand: ${side()}`, look: 'Look', skins: { auto: 'auto', day: 'day', night: 'night' }, easy: v => `Easy touch: ${v ? 'on' : 'off'}`, other: 'Language / Langue: English', tuto: 'See Pat’s note again', name: 'Your name', cancel: 'Cancel', inst: 'Install the arcade', last: 'Do I have the latest?' };
-const ED = {"n": 2, "fr": "Pat explique mieux comment installer l’arcade.", "en": "Pat explains better how to install the arcade."};
+  ? { out: 'Menu', how: 'Règles', ok: 'Ferme', set: 'Réglages', close: 'Ferme', hand: () => `Main : ${side()}`, look: 'Apparence', skins: { auto: 'auto', day: 'jour', night: 'nuit' }, easy: v => `Toucher facile : ${v ? 'oui' : 'non'}`, other: 'Langue / Language : français', tuto: 'Revois le mot de Pat', name: 'Ton nom', cancel: 'Annule', inst: 'Installe l’arcade' }
+  : { out: 'Menu', how: 'Rules', ok: 'Close', set: 'Settings', close: 'Close', hand: () => `Hand: ${side()}`, look: 'Look', skins: { auto: 'auto', day: 'day', night: 'night' }, easy: v => `Easy touch: ${v ? 'on' : 'off'}`, other: 'Language / Langue: English', tuto: 'See Pat’s note again', name: 'Your name', cancel: 'Cancel', inst: 'Install the arcade' };
+const ED = {"n": 4, "fr": "Réglages est plus simple.", "en": "Settings is simpler."};
 const { RULES, EASY } = ARCADE_RULES(fr);
 
 // ---------- the front page ----------
@@ -211,7 +211,7 @@ function words() {
   H.dataset.hand = hand; H.dataset.skin = skin;
   $('set').innerHTML = GEAR + W.set; $('sh').textContent = W.set; $('sx').textContent = W.close; $('okx').textContent = W.close;
   $('hand').textContent = W.hand(); $('skin').textContent = `${W.look}${fr ? ' ' : ''}: ${W.skins[skin]}`; $('easy').textContent = W.easy(KIT.easy); $('lang').textContent = W.other; if (KIT.who.fr) $('lang').style.display = 'none'; $('tuto').textContent = W.tuto;
-  $('who0').textContent = `${W.name}${fr ? ' ' : ''}: ${KIT.name() || '…'}`; $('inst').textContent = $('instf').textContent = W.inst; $('last').textContent = W.last; $('ver').textContent = `${fr ? 'Édition' : 'Edition'} ${ED.n}`; $('news').innerHTML = KIT.who.id === 'lili' ? '<b>Pat :</b> J’t’ai fait une arcade, Shirley. Bon jeu !' : NEWS + (fr && !KIT.who.mot ? '' : side() + '.');
+  $('who0').textContent = `${W.name}${fr ? ' ' : ''}: ${KIT.name() || '…'}`; $('inst').textContent = $('instf').textContent = W.inst; $('ver').textContent = `${fr ? 'Édition' : 'Edition'} ${ED.n}`; $('news').innerHTML = KIT.who.id === 'lili' ? '<b>Pat :</b> J’t’ai fait une arcade, Shirley. Bon jeu !' : NEWS + (fr && !KIT.who.mot ? '' : side() + '.');
 }
 $('set').onclick = () => { $('sets').hidden = false; }; $('sx').onclick = () => { $('sets').hidden = true; };
 $('hand').onclick = () => { hand = hand === 'left' ? 'right' : 'left'; set('hand', hand); words(); try { frame?.contentWindow.dispatchEvent(new Event('kit-hand')); } catch (e) {} };
@@ -219,7 +219,7 @@ $('skin').onclick = () => { skin = SK[(SK.indexOf(skin) + 1) % 3]; set('freecell
 $('lang').onclick = () => { set('dame-lang', fr ? 'en' : 'fr'); set('lang-chosen', '1'); again(); };
 $('easy').onclick = () => { set('easy-touch', KIT.easy ? '0' : '1'); again(); };
 $('tuto').onclick = () => { $('sets').hidden = true; tutorial(); };
-$('inst').onclick = () => { $('sets').hidden = true; install(); }; $('last').onclick = () => { $('sets').hidden = true; check(); };
+$('inst').onclick = () => { $('sets').hidden = true; install(); };
 $('ver').onclick = () => { const v = $('ver'), e = `${fr ? 'Édition' : 'Edition'} ${ED.n}`; v.textContent = v.textContent === e ? `${e} · ${v.dataset.v}` : e; };   // the long number is for Patrick
 const box = document.createElement('div'); box.className = 'dlg'; box.id = 'ask'; box.hidden = true;
 box.innerHTML = `<div class="box"><form><h2>${W.name}</h2><input id="nm" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="${W.name}"><div class="row"><button type="button" id="nx">${W.cancel}</button><button type="submit">OK</button></div></form></div>`; document.body.append(box);
@@ -265,19 +265,6 @@ function install() {
   const other = /FBAN|FBAV|Messenger|Instagram|CriOS|FxiOS|GSA\//.test(navigator.userAgent);   // opened inside Messenger or another browser
   say(fr ? `Salut Shirley ! Voici ton arcade. ${other ? 'Ouvre d’abord ce lien dans Safari. Après, pour' : 'Pour'} l’avoir sur ton ${phone ? 'téléphone' : 'iPad'} :` : `Hi Shirley! Here is your arcade. ${other ? 'First open this link in Safari. Then, to' : 'To'} put it on your ${phone ? 'phone' : 'iPad'}:`,
     { arrow: !phone && !other, more: `<ol class="ins">${step(T[phone ? 1 : 0], share, 'sq')}${step(T[2], T[6] + more)}${step(T[3], T[7] + plus)}${step(T[4], T[8] + '<u></u>')}${step(T[5], T[9], 'add')}</ol><p class="fin"><img src="app-icon-180.png" width="64" height="64" alt=""><span><b>${T[10]}</b> ${T[11]}</span></p>` });
-}
-// « Ai-je la dernière ? »: asks the site which edition is out. The games in progress are never touched.
-async function latest() { const c = new AbortController(), t = setTimeout(() => c.abort(), 12000); try { const r = await fetch('sw.js?' + Date.now(), { cache: 'no-store', signal: c.signal }); if (!r.ok) throw 0; const x = await r.text(); return { v: x.match(/VERSION = '([^']+)'/)[1], ed: JSON.parse((x.match(/^\/\/ EDITION (.+)$/m) || [0, 'null'])[1]) }; } finally { clearTimeout(t); } }
-const lost = () => say(fr ? 'J’arrive pas à voir. Regarde ton internet, pis réessaye.' : 'I can’t see. Check your internet, then try again.', { two: [fr ? 'Réessaye' : 'Try again', check] });
-async function check() {
-  say(fr ? 'Attends, j’regarde…' : 'Wait, I’m looking…'); let l; try { l = await latest(); } catch (e) { return $('say').hidden || lost(); }
-  if ($('say').hidden) return;
-  if (l.v === $('ver').dataset.v) return say(fr ? `Oui, t’as la dernière. C’est l’édition ${ED.n}.` : `Yes, you have the latest. It’s edition ${ED.n}.`);
-  const e = l.ed; say(fr ? `Y’en a une nouvelle${e ? `, l’édition ${e.n}. ${e.fr}` : '.'} Tes parties restent là.` : `There is a new one${e ? `, edition ${e.n}. ${e.en}` : '.'} Your games stay put.`, { two: [fr ? 'Mets-la' : 'Get it', get], close: fr ? 'Plus tard' : 'Later' });
-}
-async function get() {
-  say(fr ? 'J’la mets. Ça prend une minute…' : 'Getting it. It takes a minute…'); const t = setTimeout(() => $('say').hidden || lost(), 90000);
-  try { const r = await navigator.serviceWorker.getRegistration(); if (!r) return location.reload(); await r.update(); const w = r.installing || r.waiting; if (!w) return location.reload(); w.addEventListener('statechange', () => { if (w.state === 'redundant') { clearTimeout(t); lost(); } }); } catch (e) { clearTimeout(t); lost(); }   // the page reloads by itself once the new edition is complete
 }
 // the walk: after 45 minutes of play, between games or when she stops touching, never in the middle of a move
 const WALK = fr ? ['Shirley, lève-toi pis va marcher quelques pas. Ton jeu t’attend.', 'Shirley, ça fait un boutte que t’es assise. Va faire un p’tit tour dans la maison.', 'Envoye Shirley, dégourdis-toi les jambes. J’garde ta partie.', 'Shirley, va te chercher un verre d’eau pis marche un peu. Ton jeu bouge pas.']

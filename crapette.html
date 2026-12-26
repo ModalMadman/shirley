@@ -525,7 +525,7 @@ const LECON = fr ? { cr: 'Ta crapette d\u2019abord.', mid: 'Cette carte va au mi
   : { cr: 'Your crapette first.', mid: 'This card goes to the middle.', jok: 'The joker stands for a card: tap the lit pile.', dis: 'Nothing else fits: tap a lit pile.', rien: 'Nothing to play: tap Pass.' };
 const FOIS = { cr: 3, mid: 4, jok: 2, dis: 2, rien: 1 }, ASSEZ = 50;   // how many times each kind is shown; and after this many looks the lesson is over whatever was seen
 let leconM = null, leconT = null, vu = (() => { try { const v = JSON.parse(localStorage.getItem('crapette-lecon') || 'null'); if (v && typeof v === 'object') return v; return localStorage.getItem('crapette-pige') || localStorage.getItem('crapette-score') ? { n: ASSEZ } : { n: 0 }; } catch (e) { return { n: ASSEZ }; } })();
-const leconFinie = () => vu.n >= ASSEZ || Object.keys(FOIS).every(k => (vu[k] || 0) >= FOIS[k]);
+const leconFinie = () => KIT.who.pro || vu.n >= ASSEZ || Object.keys(FOIS).every(k => (vu[k] || 0) >= FOIS[k]);
 function lecon() { clearTimeout(leconT); if (leconFinie()) return; leconT = setTimeout(() => { if (busy || S.turn || S.over || leconFinie()) return;
   const m = best(S, true, 60, 220), k = !m ? 'rien' : m[1].t === 'dis' ? 'dis' : joker(cardOf(S, m[0])) ? 'jok' : m[0].t === 'cr' ? 'cr' : 'mid'; vu.n++; const show = (vu[k] || 0) < FOIS[k]; if (show) vu[k] = (vu[k] || 0) + 1; try { localStorage.setItem('crapette-lecon', JSON.stringify(vu)); } catch (e) {} if (!show) return;
   note = LECON[k]; leconM = { m, s: S, n: S.n, txt: note }; pick = m && (k === 'dis' || k === 'jok') ? m[0] : null; draw(); }, 500); }   // a discard or a joker needs two taps: the card is lifted already, the pile is lit
