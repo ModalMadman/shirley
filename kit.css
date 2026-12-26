@@ -20,6 +20,10 @@ html[class*="g-"] h1,.g-freecell #skin,.g-dame-de-pique #skin,.g-dame-de-pique #
 
 .g-nonograms:root{--rule:var(--k-line)!important;--fill:#111!important;--tint:rgba(255,204,0,.28)!important;--tintc:var(--k-lo)!important;--alt:var(--k-soft)!important;--ok:rgba(255,255,255,.38)!important;--cell:var(--k-card)!important}
 .g-nonograms .k{border-color:var(--k-edge)!important}.g-nonograms .k.b5{border-right-color:var(--k-rule)!important}.g-nonograms .k.d5{border-bottom-color:var(--k-rule)!important}.g-nonograms .k.t0{border-top-color:var(--k-rule)!important}.g-nonograms .k.l0{border-left-color:var(--k-rule)!important}
+/* blocks of five, to count at a glance: a thick line that also shows between two black squares, and every second block shaded. A person's own sheet may set --k-five and --k-block */
+.g-nonograms{--fw:3px}@media(max-width:560px){.g-nonograms{--fw:2px}}
+.g-nonograms .grid:not(.won) .k.b5{border-right:var(--fw) solid var(--k-five,#2f8478)!important}.g-nonograms .grid:not(.won) .k.d5{border-bottom:var(--fw) solid var(--k-five,#2f8478)!important}.g-nonograms .grid:not(.won) .k.t0{border-top:var(--fw) solid var(--k-five,#2f8478)!important}.g-nonograms .grid:not(.won) .k.l0{border-left:var(--fw) solid var(--k-five,#2f8478)!important}
+.g-nonograms .grid:not(.won) .k.z:not(.f){background:var(--k-block,#dfe8df)}
 .g-nonograms .k.x::before,.g-nonograms .k.x::after{background:var(--k-red)!important;height:2px!important}
 .g-nonograms .seg button.on{background:var(--k-acc)!important;color:var(--k-onacc)!important;border-color:var(--k-acc)!important}
 .g-nonograms .seg button{font-size:21px!important}.g-nonograms .act button{font-size:18px!important;min-height:46px!important}.g-nonograms #menu,.g-nonograms .picks button{font-size:18px!important}.g-nonograms .picks button small,.g-nonograms .help,.g-nonograms #status{font-size:16px!important}
@@ -46,7 +50,7 @@ html[class*="g-"] h1,.g-freecell #skin,.g-dame-de-pique #skin,.g-dame-de-pique #
 .easy button{touch-action:none}
 .easy .help,.easy.g-minesweeper .sub,.easy.g-blockfall #b-down{display:none!important}
 .easy.g-dame-de-pique .btns{margin:0 auto!important}
-.easy.g-minesweeper header{justify-content:center!important}.easy.g-minesweeper .app,.easy.g-blockfall .app{max-width:720px!important}
+.easy.g-minesweeper header{justify-content:center!important}.easy.g-minesweeper .app,.easy.g-blockfall:not(.railed) .app{max-width:720px!important}
 .easy.g-blockfall .pad{grid-template-columns:repeat(4,1fr)!important}.easy.g-blockfall .pad button{min-height:74px!important;font-size:34px!important}.easy.g-blockfall .pad button.word{font-size:21px!important}
 #goon{display:none;width:100%;min-height:64px;border:0;border-radius:32px;background:var(--k-acc);color:var(--k-onacc);font-weight:700;font-size:23px}.lost #goon{display:block}.easy .lost .modes{display:none!important}
 .easy.g-2048 .btns,.easy .act,.easy .seg,.easy .modes,.easy .pad,.easy .hbtns,.easy .levels{gap:12px!important}.easy .levels{border:0!important;overflow:visible!important}.easy .levels button{border:2px solid var(--k-ink)!important;border-radius:8px!important}
@@ -64,3 +68,7 @@ html[class*="g-"] h1,.g-freecell #skin,.g-dame-de-pique #skin,.g-dame-de-pique #
 
 /* the card table reaches the bottom of the screen */
 .g-freecell body,.g-solitaire body{display:flex;flex-direction:column}.g-freecell #table,.g-solitaire #table{flex:1 0 auto;width:100%;border-bottom:0!important}.g-freecell header,.g-solitaire header{flex:none;width:100%}
+/* a wallpaper under everything (walls in who.js): the page and the card tables let it through, the boards keep their own ground */
+.walled{background:var(--wall)}.walled body,.walled #table,.walled.g-jigsaw #play,.walled.g-jigsaw #choose{background:transparent!important}
+.walled #table{border-color:transparent!important}
+.walled #room{background:var(--wall)!important}.walled #room iframe{background:var(--wall)}

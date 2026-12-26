@@ -35,9 +35,9 @@ html[data-hand=right] #g{align-items:flex-end}
 #au>span{font-size:18px;color:var(--dim);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #au b{min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--k-well);font-family:var(--num);font-size:27px;cursor:pointer;touch-action:none}#au b.no{background:none}#au b.see{outline:3px solid var(--acc)}#au b.ps{font-size:19px;color:var(--dim)}
 #bx{display:grid;gap:12px;width:min(100%,720px)}#bx div{display:grid;gap:12px;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
-.bb{height:var(--bh);border-radius:12px;background:var(--card);color:#111;display:grid;place-items:center;font:700 calc(var(--bh)*.56)/1 var(--num);cursor:pointer;touch-action:none;box-shadow:0 3px 0 #8b8468}
-.bb.r{color:#c8102e}.bb.on{background:#ffcc00}.bb.off{opacity:.25;box-shadow:none}.bb.w{font-size:calc(var(--bh)*.36)}
-.red{color:#ff8d85}.bb .red,.card .red{color:#c8102e}
+.bb{height:var(--bh);border-radius:12px;background:var(--card);color:var(--x-111,#111);display:grid;place-items:center;font:700 calc(var(--bh)*.56)/1 var(--num);cursor:pointer;touch-action:none;box-shadow:0 3px 0 var(--x-8b8468,#8b8468)}
+.bb.r{color:var(--x-c8102e,#c8102e)}.bb.on{background:var(--x-ffcc00,#ffcc00)}.bb.off{opacity:.25;box-shadow:none}.bb.w{font-size:calc(var(--bh)*.36)}
+.red{color:var(--x-ff8d85,#ff8d85)}.bb .red,.card .red{color:var(--x-c8102e,#c8102e)}
 .box .row button{min-height:64px;touch-action:none}.box #eq{font-size:20px;margin:0 0 14px}#eq table{border-spacing:14px 4px;margin:0 -14px}#eq td:last-child,#eq th:last-child,#eq td:nth-child(2),#eq th:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}#eq th{font-weight:600;font-size:17px;text-align:left}
 @media(max-width:700px){
 #g{gap:3px;padding:3px 4px;align-items:center!important}#m{font-size:15.5px;min-height:2.4em;text-align:center!important;justify-content:center}.cap{font-size:14px}
@@ -320,7 +320,7 @@ function points(L, t, dbl, vul, got) {
   const each = t < 2 ? 20 : 30, base = (each * L + (t === 4 ? 10 : 0)) * (dbl ? dbl * 2 : 1); return base + (base >= 100 ? (vul ? 500 : 300) : 50) + (L === 6 ? (vul ? 750 : 500) : L === 7 ? (vul ? 1500 : 1000) : 0) + (dbl ? 50 * dbl : 0) + ov * (dbl ? (vul ? 200 : 100) * dbl : each);
 }
 function finish() {
-  const side = S.decl & 1, got = S.won[side], v = vulOf(S.d), p = points(S.L, S.T, S.dbl, side ? v & 2 : v & 1, got), to = p > 0 ? side : 1 - side; S.sc[to] += Math.abs(p); S.hist.push({ c: B.bid(S.L, S.T), by: S.decl, ov: got - S.L - 6, to, p: Math.abs(p) }); S.ph = 'end'; S.U = []; save(); draw(); show();
+  const side = S.decl & 1, got = S.won[side], v = vulOf(S.d), p = points(S.L, S.T, S.dbl, side ? v & 2 : v & 1, got), to = p > 0 ? side : 1 - side; S.sc[to] += Math.abs(p); S.hist.push({ c: B.bid(S.L, S.T), by: S.decl, ov: got - S.L - 6, to, p: Math.abs(p) }); S.ph = 'end'; S.U = []; save(); draw(); show(); if (S.d === 3 && S.sc[0] !== S.sc[1]) KIT.fin(S.sc[0] > S.sc[1]);
 }
 function show() {
   const h = S.hist[S.hist.length - 1], c = callS(h.c), fin = S.d === 3, us = h.to === 0, dec = !(h.by & 1); say(''); 
